@@ -6,6 +6,17 @@
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/firstSpringBoot/pom.xml" />
+        <option value="$PROJECT_DIR$/external-task-java/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-camunda/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-camunda2/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-mq-consumer/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-mq-product/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-mq-Boker/pom.xml" />
+        <option value="$PROJECT_DIR$/simple-api/pom.xml" />
+        <option value="$PROJECT_DIR$/simple-isp-mobile/pom.xml" />
+        <option value="$PROJECT_DIR$/simple-isp-unicom/pom.xml" />
+        <option value="$PROJECT_DIR$/simple-company/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-consumer-order80/pom.xml" />
       </list>
     </option>
   </component>

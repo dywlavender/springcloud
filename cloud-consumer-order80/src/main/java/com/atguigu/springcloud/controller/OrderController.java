@@ -1,5 +1,7 @@
 package com.atguigu.springcloud.controller;
 
+import cn.hutool.http.HttpStatus;
+import cn.hutool.http.server.HttpServerRequest;
 import com.atguigu.springcloud.entities.CommonResult;
 import com.atguigu.springcloud.entities.Payment;
 import com.atguigu.springcloud.lb.LoadBalancer;
@@ -11,10 +13,16 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.context.request.async.DeferredResult;
 
 import javax.annotation.Resource;
+import javax.servlet.http.HttpServletRequest;
 import java.net.URI;
+import java.util.Date;
 import java.util.List;
+import java.util.Random;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 /**
  * @author dyw
@@ -49,5 +57,51 @@ public class OrderController {
         URI uri = serviceInstance.getUri();
         return restTemplate.getForObject(uri+"/payment/lb",String.class);
     }
+
+    @GetMapping(value = "/test/name/{name}")
+    public String getName(@PathVariable("name") String name){
+        return name;
+    }
+    @GetMapping(value = "/**")
+    public String getName(HttpServletRequest request){
+        return request.getRequestURI();
+    }
+
+
+    @PostMapping(value = "/test/post/header")
+    public String getPostHeader(HttpServletRequest request){
+        String transCode = request.getHeader("transCode");
+        return new Date().toString() +" transCode: "+ transCode +" productCode: "+
+                request.getHeader("productCode");
+    }
+
+    @PostMapping(value = "/test/deferredResult")
+    public DeferredResult<String> getDeferredResult(HttpServletRequest request){
+        DeferredResult<String> deferredResult = new DeferredResult<>(10000L, HttpStatus.HTTP_BAD_GATEWAY);
+        deferredResult.onTimeout(() ->{
+            log.info("调用超时");
+        });
+        deferredResult.onError(new Consumer<Throwable>() {
+            @Override
+            public void accept(Throwable throwable) {
+                log.info("调用异常");
+            }
+        });
+        deferredResult.onCompletion(()->{
+            log.info("调用完成");
+        });
+
+        new Thread(()->{
+            try {
+                TimeUnit.SECONDS.sleep(15);
+                deferredResult.setResult("正常处理");
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
+        return deferredResult;
+    }
+
+
 
 }

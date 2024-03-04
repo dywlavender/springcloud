@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 public class GateWayConfig {
     @Bean
     public RouteLocator customRouteLocator(RouteLocatorBuilder builder){
-        return builder.routes().route(r -> r.path("/guonei").uri("http://news.baidu.com/guonei")).build();
+        return builder.routes().route(r -> r.path("/guonei").uri("https://blog.csdn.net/boling_cavalry/article/details/119592175")).build();
 
     }
 //    @Bean

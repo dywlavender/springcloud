@@ -7,8 +7,10 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
+        <module name="cloud-camunda2" />
         <module name="cloud-eureka-server7001" />
         <module name="cloud-eureka-server7002" />
+        <module name="cloud-mq-Boker" />
         <module name="cloud-consumer-feign-hystrix-order80" />
         <module name="cloud-stream-rabbitmq-provider8801" />
         <module name="cloud-config-create3344" />
@@ -16,31 +18,49 @@
         <module name="cloud-consumerzk-order80" />
         <module name="cloud-consumerconsul-order80" />
         <module name="cloud-stream-rabbitmq-consumer8803" />
+        <module name="simple-isp-mobile" />
         <module name="cloud-alibaba-provider-payment9002" />
+        <module name="simple-isp-unicom" />
         <module name="cloud-alibaba-provider-payment9001" />
         <module name="cloud-provider-hystrix-payment8001" />
         <module name="cloud-config-client-3366" />
         <module name="cloud-consumer-feign-order80" />
         <module name="cloud-providerconsul-payment8006" />
+        <module name="cloud-camunda" />
         <module name="cloud-provider-payment8002" />
         <module name="cloud-config-client3355" />
         <module name="cloud-rabbitmq-1" />
         <module name="cloud-provider-payment8004" />
         <module name="zookeeper" />
+        <module name="cloud-mq-product" />
         <module name="cloud-api-commons" />
         <module name="cloud-alibaba-config-nacos-client3377" />
         <module name="cloud-provider-payment8001" />
+        <module name="simple-api" />
+        <module name="simple-company" />
         <module name="cloud-consumer-hystrix-dashboard9001" />
         <module name="cloud-alibaba-consumer-nacos-order83" />
         <module name="firstSpringBoot" />
         <module name="cloud-gateway-gateway9527" />
+        <module name="external-task-java" />
+        <module name="cloud-mq-consumer" />
         <module name="cloud-consumer-order80" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="cloud-camunda" options="" />
+      <module name="cloud-camunda2" options="" />
+      <module name="cloud-mq-Boker" options="" />
+      <module name="cloud-mq-consumer" options="" />
+      <module name="cloud-mq-product" options="" />
+      <module name="external-task-java" options="-parameters" />
       <module name="firstSpringBoot" options="-parameters" />
+      <module name="simple-api" options="-parameters" />
+      <module name="simple-company" options="-parameters" />
+      <module name="simple-isp-mobile" options="-parameters" />
+      <module name="simple-isp-unicom" options="-parameters" />
     </option>
   </component>
 </project>

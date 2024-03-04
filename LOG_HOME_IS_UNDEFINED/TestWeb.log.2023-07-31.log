@@ -1,0 +1,729 @@
+2023-07-31 22:58:20.752 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40429 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 22:58:20.753 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 22:58:20.769 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 22:58:20.957 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 22:58:21.096 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 22:58:21.136 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, camundaDeploymentConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 22:58:21.138 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB021 Auto-Deploying resources: []
+2023-07-31 22:58:21.139 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 22:58:21.139 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 22:58:21.139 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 22:58:21.140 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 22:58:21.218 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@1b2b16a0)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@1e71281d, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 22:58:21.259 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 22:58:21.331 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 22:58:23.385 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 22:58:23.385 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 22:58:23.496 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 22:58:23.513 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 22:58:23.559 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 22:58:23.578 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 2.98 seconds (JVM running for 3.332)
+2023-07-31 22:58:23.579 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 22:58:23.580 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 22:58:41.827 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 22:58:41.827 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 22:58:41.828 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 22:58:41.829 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 22:58:41.849 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 22:58:44.300 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40435 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 22:58:44.301 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 22:58:44.319 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 22:58:44.510 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 22:58:44.622 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 22:58:44.659 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 22:58:44.660 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 22:58:44.660 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 22:58:44.660 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 22:58:44.660 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 22:58:44.661 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 22:58:44.733 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@3be7e087)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@3915a7c0, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 22:58:44.770 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 22:58:44.836 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 22:58:46.924 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 22:58:46.925 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 22:58:47.000 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 22:58:47.016 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 22:58:47.084 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 22:58:47.106 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 22:58:47.107 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 22:58:47.108 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 2.956 seconds (JVM running for 3.294)
+2023-07-31 22:58:47.110 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 22:58:47.110 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:02:41.159 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:02:41.178 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:02:41.179 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:02:41.181 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:02:41.181 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:02:41.188 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:02:44.149 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40505 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:02:44.150 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:02:44.171 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:02:44.171 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:02:44.463 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:02:44.656 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:02:44.661 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:02:44.661 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:02:44.661 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:02:44.703 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:02:44.703 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 531 ms
+2023-07-31 23:02:44.765 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:02:44.806 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:02:44.808 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:02:44.808 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:02:44.808 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:02:44.808 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:02:44.809 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:02:44.887 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@77b0ca7d)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@132a44ee, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:02:44.930 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:02:44.992 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:02:47.179 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:02:47.180 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:02:47.267 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:02:47.283 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:02:47.481 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:02:47.498 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:02:47.507 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:02:47.518 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:02:47.519 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:02:47.521 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.556 seconds (JVM running for 3.96)
+2023-07-31 23:02:47.522 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:02:47.523 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:03:08.266 [http-nio-8089-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:03:08.266 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:03:08.267 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:04:11.202 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:04:12.251 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:04:12.251 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:04:12.253 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:04:12.254 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:04:12.261 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:04:14.804 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40524 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:04:14.805 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:04:14.830 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:04:14.830 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:04:15.113 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:04:15.304 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:04:15.309 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:04:15.309 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:04:15.309 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:04:15.346 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:04:15.346 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 515 ms
+2023-07-31 23:04:15.408 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:04:15.447 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:04:15.449 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:04:15.449 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:04:15.449 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:04:15.449 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:04:15.450 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:04:15.526 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@8cd2d24)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@1e9ba3ab, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:04:15.564 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:04:15.628 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:04:17.783 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:04:17.784 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:04:17.863 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:04:17.880 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:04:18.083 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:04:18.100 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:04:18.109 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:04:18.120 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:04:18.121 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:04:18.123 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.497 seconds (JVM running for 3.942)
+2023-07-31 23:04:18.124 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:04:18.125 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:04:27.417 [http-nio-8089-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:04:27.417 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:04:27.419 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2023-07-31 23:05:38.758 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:05:39.813 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:05:39.814 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:05:39.817 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:05:39.818 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:05:39.828 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:05:42.340 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40532 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:05:42.342 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:05:42.367 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:05:42.368 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:05:42.662 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:05:42.849 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:05:42.854 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:05:42.854 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:05:42.855 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:05:42.895 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:05:42.895 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 527 ms
+2023-07-31 23:05:42.963 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:05:43.006 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:05:43.008 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:05:43.008 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:05:43.008 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:05:43.008 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:05:43.009 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:05:43.090 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@14489c7a)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@7a95f093, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:05:43.130 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:05:43.193 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:05:45.350 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:05:45.350 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:05:45.431 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:05:45.487 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:05:45.687 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:05:45.704 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:05:45.713 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:05:45.724 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:05:45.725 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:05:45.727 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.576 seconds (JVM running for 3.984)
+2023-07-31 23:05:45.728 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:05:45.729 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:06:07.904 [http-nio-8089-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:06:07.905 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:06:07.907 [http-nio-8089-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2023-07-31 23:07:03.717 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:07:04.742 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:07:04.742 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:07:04.744 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:07:04.745 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:07:04.751 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:07:07.868 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40541 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:07:07.869 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:07:07.888 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:07:08.114 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:07:08.264 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:07:08.302 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:07:08.304 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:07:08.304 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:07:08.304 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:07:08.304 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:07:08.305 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:07:08.383 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@e630bc0)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@61a0f381, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:07:08.421 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:07:08.500 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:07:10.661 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:07:10.661 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:07:10.759 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:07:10.777 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:07:10.853 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:07:10.878 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:07:10.879 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:07:10.881 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.19 seconds (JVM running for 3.595)
+2023-07-31 23:07:10.882 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:07:10.883 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:09:20.784 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:09:20.811 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:09:20.812 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:09:20.813 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:09:20.813 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:09:20.820 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:09:23.660 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40575 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:09:23.661 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:09:23.682 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:09:23.683 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:09:24.108 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:09:24.344 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:09:24.349 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:09:24.350 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:09:24.350 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:09:24.385 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:09:24.385 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 702 ms
+2023-07-31 23:09:24.512 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:09:24.556 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:09:24.558 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:09:24.558 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:09:24.558 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:09:24.558 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:09:24.559 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:09:24.646 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@687ce96d)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@274e4c5f, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:09:24.687 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:09:24.781 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:09:26.953 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:09:26.954 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:09:27.059 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:09:27.080 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:09:27.342 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:09:27.344 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:09:27.370 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:09:27.379 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:09:27.395 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:09:27.396 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:09:27.398 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.921 seconds (JVM running for 4.343)
+2023-07-31 23:09:27.402 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:09:27.403 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:09:27.595 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:09:27.595 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:09:27.597 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:11:01.252 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:11:02.315 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:11:02.316 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:11:02.318 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:11:02.320 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:11:02.330 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:11:04.359 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40592 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:11:04.360 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:11:04.382 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:11:04.382 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:11:04.802 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:11:05.022 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:11:05.027 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:11:05.028 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:11:05.028 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:11:05.057 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:11:05.057 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 674 ms
+2023-07-31 23:11:05.174 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:11:05.214 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:11:05.216 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:11:05.216 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:11:05.216 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:11:05.216 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:11:05.217 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:11:05.298 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@72e95e84)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@6dbe00e0, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:11:05.337 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:11:05.409 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:11:07.650 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:11:07.651 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:11:07.759 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:11:07.781 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:11:08.067 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:11:08.069 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:11:08.096 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:11:08.105 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:11:08.121 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:11:08.122 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:11:08.124 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.966 seconds (JVM running for 4.398)
+2023-07-31 23:11:08.128 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:11:08.129 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:11:08.205 [RMI TCP Connection(5)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:11:08.206 [RMI TCP Connection(5)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:11:08.207 [RMI TCP Connection(5)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2023-07-31 23:13:45.405 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:13:46.458 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:13:46.458 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:13:46.460 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:13:46.463 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:13:46.473 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:13:48.900 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40610 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:13:48.901 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:13:48.927 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:13:48.927 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:13:49.362 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:13:49.584 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8089 (http)
+2023-07-31 23:13:49.589 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:13:49.589 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:13:49.589 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:13:49.630 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:13:49.630 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 702 ms
+2023-07-31 23:13:49.749 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:13:49.791 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:13:49.793 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:13:49.793 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:13:49.793 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:13:49.793 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:13:49.794 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:13:49.878 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@1b112caa)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@212ebf89, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:13:49.917 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:13:49.983 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:13:52.301 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:13:52.302 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:13:52.393 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:13:52.425 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:13:52.724 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:13:52.726 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:13:52.754 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8089"]
+2023-07-31 23:13:52.765 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8089 (http) with context path ''
+2023-07-31 23:13:52.781 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:13:52.782 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:13:52.785 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 4.088 seconds (JVM running for 4.481)
+2023-07-31 23:13:52.789 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:13:52.790 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:13:53.081 [RMI TCP Connection(6)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:13:53.081 [RMI TCP Connection(6)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:13:53.082 [RMI TCP Connection(6)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:17:08.625 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:17:09.678 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:17:09.678 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:17:09.680 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:17:09.682 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:17:09.688 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:17:12.020 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40639 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:17:12.021 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:17:12.046 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:17:12.046 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:17:12.465 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:17:12.683 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:17:12.688 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:17:12.688 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:17:12.688 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:17:12.720 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:17:12.720 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 674 ms
+2023-07-31 23:17:12.836 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:17:12.875 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:17:12.877 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:17:12.878 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:17:12.878 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:17:12.878 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:17:12.879 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:17:12.966 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@7aa1ab43)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@7a0907a0, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:17:13.004 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:17:13.067 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:17:15.244 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:17:15.245 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:17:15.320 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:17:15.358 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:17:15.628 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:17:15.630 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:17:15.657 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:17:15.666 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:17:15.682 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:17:15.683 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:17:15.685 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.876 seconds (JVM running for 4.288)
+2023-07-31 23:17:15.689 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:17:15.690 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:17:16.186 [RMI TCP Connection(2)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:17:16.187 [RMI TCP Connection(2)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:17:16.188 [RMI TCP Connection(2)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:17:58.666 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:17:59.743 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:17:59.743 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:17:59.746 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:17:59.748 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:17:59.756 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:18:02.538 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40646 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:18:02.540 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:18:02.566 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:18:02.566 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:18:02.992 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:18:03.207 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:18:03.212 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:18:03.212 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:18:03.212 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:18:03.247 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:18:03.247 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 681 ms
+2023-07-31 23:18:03.362 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:18:03.405 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:18:03.407 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:18:03.408 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:18:03.408 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:18:03.408 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:18:03.409 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:18:03.494 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@1c5c6778)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@7f4fdeb1, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:18:03.534 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:18:03.598 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:18:05.758 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:18:05.758 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:18:05.832 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:18:05.872 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:18:06.146 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:18:06.149 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:18:06.175 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:18:06.185 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:18:06.200 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:18:06.201 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:18:06.203 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.855 seconds (JVM running for 4.271)
+2023-07-31 23:18:06.208 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:18:06.208 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:18:06.743 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:18:06.744 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:18:06.745 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:18:29.664 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:18:30.714 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:18:30.714 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:18:30.717 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:18:30.719 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:18:30.728 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:18:33.267 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40659 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:18:33.269 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:18:33.297 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:18:33.298 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:18:33.715 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:18:33.933 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:18:33.938 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:18:33.938 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:18:33.939 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:18:33.968 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:18:33.968 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 670 ms
+2023-07-31 23:18:34.086 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:18:34.125 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:18:34.127 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:18:34.128 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:18:34.128 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:18:34.128 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:18:34.128 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:18:34.209 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@79bd8b9f)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@6ad238fe, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:18:34.247 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:18:34.311 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:18:36.487 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:18:36.487 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:18:36.559 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:18:36.575 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:18:36.858 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:18:36.860 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:18:36.886 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:18:36.894 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:18:36.909 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:18:36.910 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:18:36.912 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.832 seconds (JVM running for 4.21)
+2023-07-31 23:18:36.917 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:18:36.918 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:18:36.970 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:18:36.970 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:18:36.971 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2023-07-31 23:26:52.110 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:26:53.145 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:26:53.145 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:26:53.146 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:26:53.148 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:26:53.155 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:26:56.259 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40779 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:26:56.260 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:26:56.281 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:26:56.282 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:26:56.700 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:26:56.932 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:26:56.936 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:26:56.937 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:26:56.937 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:26:56.967 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:26:56.967 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 685 ms
+2023-07-31 23:26:57.088 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:26:57.130 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:26:57.132 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:26:57.132 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:26:57.133 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:26:57.133 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:26:57.134 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:26:57.216 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@70324d78)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@28b32258, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:26:57.255 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:26:57.332 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:26:59.522 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:26:59.523 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:26:59.605 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:26:59.623 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:26:59.896 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:26:59.898 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:26:59.925 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:26:59.934 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:26:59.950 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:26:59.951 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:26:59.953 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.891 seconds (JVM running for 4.322)
+2023-07-31 23:26:59.957 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:26:59.958 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:27:00.121 [RMI TCP Connection(2)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:27:00.121 [RMI TCP Connection(2)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:27:00.122 [RMI TCP Connection(2)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:27:29.206 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:27:30.256 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:27:30.256 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:27:30.259 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:27:30.261 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:27:30.270 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:27:32.752 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 40785 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:27:32.753 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:27:32.784 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:27:32.784 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:27:33.199 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:27:33.422 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:27:33.427 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:27:33.427 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:27:33.427 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:27:33.458 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:27:33.458 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 674 ms
+2023-07-31 23:27:33.574 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:27:33.615 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:27:33.617 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:27:33.618 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:27:33.618 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:27:33.618 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:27:33.619 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:27:33.703 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@7345dd5c)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@10f6cf1b, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:27:33.745 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:27:33.810 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:27:36.287 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:27:36.288 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:27:36.393 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:27:36.452 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:27:36.779 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:27:36.781 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:27:36.811 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:27:36.821 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:27:36.837 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:27:36.838 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:27:36.840 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 4.304 seconds (JVM running for 4.692)
+2023-07-31 23:27:36.845 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:27:36.846 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:27:36.993 [RMI TCP Connection(6)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:27:36.993 [RMI TCP Connection(6)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:27:36.994 [RMI TCP Connection(6)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:34:29.616 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:34:30.676 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:34:30.676 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:34:30.678 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:34:30.679 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:34:30.685 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:52:02.342 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 41046 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:52:02.343 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:52:02.374 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:52:02.374 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:52:02.784 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:52:02.999 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:52:03.004 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:52:03.004 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:52:03.004 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:52:03.034 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:52:03.034 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 659 ms
+2023-07-31 23:52:03.152 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:52:03.193 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:52:03.195 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:52:03.195 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:52:03.195 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:52:03.195 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:52:03.196 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:52:03.293 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@1c67ee4c)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@758beca0, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:52:03.333 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:52:03.395 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:52:05.474 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:52:05.474 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:52:05.593 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:52:05.618 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:52:05.893 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:52:05.895 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:52:05.921 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:52:05.930 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:52:05.945 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:52:05.946 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:52:05.948 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.798 seconds (JVM running for 4.176)
+2023-07-31 23:52:05.952 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:52:05.953 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:52:06.185 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:52:06.185 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:52:06.186 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:53:29.420 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:53:30.491 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:53:30.491 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:53:30.494 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:53:30.496 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:53:30.505 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:53:33.478 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 41061 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:53:33.480 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:53:33.504 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:53:33.504 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:53:33.944 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:53:34.174 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:53:34.179 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:53:34.179 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:53:34.179 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:53:34.208 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:53:34.208 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 704 ms
+2023-07-31 23:53:34.322 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:53:34.361 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:53:34.363 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:53:34.363 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:53:34.363 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:53:34.363 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:53:34.364 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:53:34.448 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@6ef4ed2c)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@1ac93a53, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:53:34.488 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:53:34.559 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:53:36.718 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:53:36.719 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:53:36.802 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:53:36.829 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:53:37.100 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:53:37.103 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:53:37.128 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:53:37.137 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:53:37.152 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:53:37.153 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:53:37.155 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.863 seconds (JVM running for 4.659)
+2023-07-31 23:53:37.159 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:53:37.160 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:53:37.605 [RMI TCP Connection(1)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:53:37.605 [RMI TCP Connection(1)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:53:37.606 [RMI TCP Connection(1)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:57:10.762 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:57:11.872 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:57:11.872 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:57:11.874 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:57:11.876 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:57:11.885 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:57:14.915 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 41089 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:57:14.916 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:57:14.942 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:57:14.942 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:57:15.387 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:57:15.623 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:57:15.627 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:57:15.628 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:57:15.628 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:57:15.656 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:57:15.657 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 715 ms
+2023-07-31 23:57:15.777 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:57:15.818 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:57:15.820 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:57:15.820 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:57:15.820 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:57:15.820 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:57:15.821 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:57:15.908 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@3f7db881)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@32107fe6, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:57:15.950 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:57:16.017 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:57:18.187 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:57:18.188 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:57:18.300 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:57:18.320 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:57:18.569 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:57:18.572 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:57:18.597 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:57:18.607 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:57:18.622 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:57:18.623 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:57:18.625 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.929 seconds (JVM running for 4.412)
+2023-07-31 23:57:18.629 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:57:18.630 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:57:18.775 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:57:18.775 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:57:18.776 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2023-07-31 23:57:45.753 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:57:46.807 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:57:46.807 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:57:46.809 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:57:46.811 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:57:46.818 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2023-07-31 23:57:49.456 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Starting CloudCamundaApplication using Java 11.0.16.1 on dongyanweideMBP with PID 41095 (/Users/dongyangwei/IdeaProjects/springcloud/cloud-camunda/target/classes started by dongyangwei in /Users/dongyangwei/IdeaProjects/springcloud)
+2023-07-31 23:57:49.459 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - No active profile set, falling back to 1 default profile: "default"
+2023-07-31 23:57:49.489 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-07-31 23:57:49.490 [restartedMain] INFO  o.s.b.d.env.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-07-31 23:57:49.913 [restartedMain] WARN  org.mybatis.spring.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.baidu.cloudcamunda]' package. Please check your configuration.
+2023-07-31 23:57:50.141 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8888 (http)
+2023-07-31 23:57:50.146 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:57:50.146 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2023-07-31 23:57:50.146 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.65]
+2023-07-31 23:57:50.173 [restartedMain] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2023-07-31 23:57:50.174 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 684 ms
+2023-07-31 23:57:50.284 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB040 Setting up jobExecutor with corePoolSize=3, maxPoolSize:10
+2023-07-31 23:57:50.325 [restartedMain] INFO  org.camunda.bpm.engine.cfg - ENGINE-12003 Plugin 'CompositeProcessEnginePlugin[genericPropertiesConfiguration, camundaProcessEngineConfiguration, camundaDatasourceConfiguration, camundaJobConfiguration, camundaHistoryConfiguration, camundaMetricsConfiguration, camundaAuthorizationConfiguration, CreateAdminUserConfiguration[adminUser=AdminUserProperty[id=demo, firstName=Demo, lastName=Demo, email=demo@localhost, password=******]], failedJobConfiguration, disableDeploymentResourcePattern, eventPublisherPlugin, ApplicationContextClassloaderSwitchPlugin]' activated on process engine 'default'
+2023-07-31 23:57:50.327 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB020 ProcessApplication enabled: autoDeployment via springConfiguration#deploymentResourcePattern is disabled
+2023-07-31 23:57:50.328 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-001: Initialized Camunda Spring Boot Eventing Engine Plugin.
+2023-07-31 23:57:50.328 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-003: Task events will be published as Spring Events.
+2023-07-31 23:57:50.328 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-005: Execution events will be published as Spring Events.
+2023-07-31 23:57:50.328 [restartedMain] INFO  o.c.b.s.boot.starter.event.EventPublisherPlugin - EVENTING-007: History events will be published as Spring events.
+2023-07-31 23:57:50.415 [restartedMain] INFO  org.camunda.feel.FeelEngine - Engine created. [value-mapper: CompositeValueMapper(List(org.camunda.feel.impl.JavaValueMapper@250e487d)), function-provider: org.camunda.bpm.dmn.feel.impl.scala.function.CustomFunctionTransformer@8cbe8ea, clock: SystemClock, configuration: Configuration(false)]
+2023-07-31 23:57:50.470 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2023-07-31 23:57:50.537 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2023-07-31 23:57:52.732 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'http-connector' and class 'org.camunda.connect.httpclient.impl.HttpConnectorImpl': 'org.camunda.connect.httpclient.impl.HttpConnectorProviderImpl'
+2023-07-31 23:57:52.733 [restartedMain] INFO  org.camunda.bpm.connect - CNCT-01004 Discovered provider for connector id 'soap-http-connector' and class 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorImpl': 'org.camunda.connect.httpclient.soap.impl.SoapHttpConnectorProviderImpl'
+2023-07-31 23:57:52.823 [restartedMain] INFO  org.camunda.bpm.engine - ENGINE-00001 Process Engine default created.
+2023-07-31 23:57:52.845 [restartedMain] INFO  org.camunda.bpm.spring.boot - STARTER-SB011 skip creating initial Admin User, user does exist: UserEntity[id=demo, revision=1, firstName=Demo, lastName=Demo, email=demo@localhost, password={SHA-512}lFEtM1m+KWrQepeMcTvpiLWFZ3TbG/EQIV8Nl3q+0INyWmmJ8qopTsLqh4OoLylj4j+qo8/0TSRSxRPtZabbfw==, salt=YKNza44suujuUhaaSIUtgA==, lockExpirationTime=null, attempts=0]
+2023-07-31 23:57:53.103 [restartedMain] INFO  o.s.b.d.autoconfigure.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2023-07-31 23:57:53.106 [restartedMain] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2023-07-31 23:57:53.132 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8888"]
+2023-07-31 23:57:53.141 [restartedMain] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port(s): 8888 (http) with context path ''
+2023-07-31 23:57:53.157 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08026 No processes.xml file found in process application 'cloudCamundaApplication'
+2023-07-31 23:57:53.158 [restartedMain] INFO  org.camunda.bpm.container - ENGINE-08050 Process application cloudCamundaApplication successfully deployed
+2023-07-31 23:57:53.160 [restartedMain] INFO  com.baidu.cloudcamunda.CloudCamundaApplication - Started CloudCamundaApplication in 3.943 seconds (JVM running for 4.365)
+2023-07-31 23:57:53.164 [restartedMain] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14014 Starting up the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor].
+2023-07-31 23:57:53.165 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14018 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] starting to acquire jobs
+2023-07-31 23:57:53.565 [RMI TCP Connection(3)-192.168.31.6] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-07-31 23:57:53.565 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2023-07-31 23:57:53.566 [RMI TCP Connection(3)-192.168.31.6] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2023-07-31 23:58:17.187 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.container - ENGINE-08051 Process application cloudCamundaApplication undeployed
+2023-07-31 23:58:18.235 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14015 Shutting down the JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]
+2023-07-31 23:58:18.235 [JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor]] INFO  org.camunda.bpm.engine.jobexecutor - ENGINE-14020 JobExecutor[org.camunda.bpm.engine.spring.components.jobexecutor.SpringJobExecutor] stopped job acquisition
+2023-07-31 23:58:18.238 [SpringApplicationShutdownHook] INFO  org.camunda.bpm.engine - ENGINE-00007 Process Engine default closed
+2023-07-31 23:58:18.239 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2023-07-31 23:58:18.248 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

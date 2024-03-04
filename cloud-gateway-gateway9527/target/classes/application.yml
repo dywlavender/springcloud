@@ -5,22 +5,39 @@ spring:
   application:
     name: cloud-gateway
   cloud:
+    sentinel:
+      transport:
+        dashboard: http://192.168.64.130:8080
+      scg:
+        order: 0
+
     gateway:
       discovery:
         locator:
           enabled: true
       routes:
+        - id: ppp
+          uri: lb://cloud-order-service
+          predicates:
+            - Path=/a/**
+
         - id: payment_routh
 #          uri: http://localhost:8001
           uri: lb://cloud-payment-service
           predicates:
           - Path=/payment/get/**
-
+#
         - id: payment_routh2
 #          uri: http://localhost:8001
           uri: lb://cloud-payment-service
           predicates:
           - Path=/payment/lb/**
+
+
+        - id: default
+          uri: http://127.0.0.1:80
+          predicates:
+            - Path=/test/**
 
 mybatis:
   configuration:
@@ -29,8 +46,13 @@ mybatis:
 eureka:
   instance:
     hostname: cloud-gateway-service
+    lease-renewal-interval-in-seconds: 4
+    lease-expiration-duration-in-seconds: 12
   client:
     service-url:
       register-with-eureka: true
       fetch-registry: true
-      defaultZone: http://eureka7001.com:7001/eureka
+      defaultZone: http://127.0.0.1:7001/eureka
+    registry-fetch-interval-seconds: 8
+
+

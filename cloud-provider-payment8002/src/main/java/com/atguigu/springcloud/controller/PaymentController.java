@@ -5,6 +5,7 @@ import com.atguigu.springcloud.entities.Payment;
 import com.atguigu.springcloud.service.PaymentService;
 import com.atguigu.springcloud.service.impl.PaymentServiceImpl;
 import lombok.extern.slf4j.Slf4j;
+import org.camunda.bpm.engine.RuntimeService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +21,9 @@ import java.util.concurrent.TimeUnit;
 public class PaymentController {
     @Resource
     private PaymentService paymentService;
+
+    @Resource
+    private RuntimeService runtimeService;
 
     @Value("${server.port}")
     private String serverPort;
@@ -58,5 +62,13 @@ public class PaymentController {
             e.printStackTrace();
         }
         return serverPort;
+    }
+
+    @GetMapping("/{processKey}")
+    public void start(
+            @PathVariable(value="processKey") String processKey){
+        System.out.println("进入camunda controller");
+        runtimeService.startProcessInstanceByKey(processKey);
+        String s = "";
     }
 }

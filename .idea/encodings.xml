@@ -11,6 +11,10 @@
     <file url="file://$PROJECT_DIR$/cloud-alibaba-provider-payment9002/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-api-commons/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-api-commons/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-camunda/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-camunda/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-camunda2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-camunda2/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-config-center3344/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-config-center3344/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-config-client-3366/src/main/java" charset="UTF-8" />
@@ -35,6 +39,12 @@
     <file url="file://$PROJECT_DIR$/cloud-eureka-server7002/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-gateway-gateway9527/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-gateway-gateway9527/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-Boker/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-Boker/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-consumer/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-consumer/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-product/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-mq-product/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-provider-hystrix-payment8001/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-provider-hystrix-payment8001/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-provider-payment8001/src/main/java" charset="UTF-8" />
@@ -53,7 +63,15 @@
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-consumer8803/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-provider8801/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-provider8801/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/external-task-java/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/firstSpringBoot/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-api/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-api/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-company/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-isp-mobile/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-isp-mobile/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-isp-unicom/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/simple-isp-unicom/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/zookeeper/src/main/java" charset="UTF-8" />

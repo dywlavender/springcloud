@@ -1,7 +1,6 @@
 package com.atguigu.springclout.workQuene;
 
 import com.rabbitmq.client.*;
-import sun.security.pkcs11.wrapper.Constants;
 
 import java.io.IOException;
 import java.util.concurrent.*;

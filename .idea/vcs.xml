@@ -2,6 +2,16 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-camunda" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-camunda2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-mq-Boker" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-mq-consumer" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-mq-product" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/external-task-java" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/firstSpringBoot" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/simple-api" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/simple-company" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/simple-isp-mobile" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/simple-isp-unicom" vcs="Git" />
   </component>
 </project>
