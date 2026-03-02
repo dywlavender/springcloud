@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/cloud-Job1-Service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-Job1-Service/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-Job1-service-Product-Management/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-Job1-service-Product-Management/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-Job4-service-Product-Management/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-Job4-service-Product-Management/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-alibaba-config-nacos-client3377/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-alibaba-config-nacos-client3377/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-alibaba-consumer-nacos-order83/src/main/java" charset="UTF-8" />
@@ -33,12 +39,42 @@
     <file url="file://$PROJECT_DIR$/cloud-consumerconsul-order80/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-consumerzk-order80/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-consumerzk-order80/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-es/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-eureka-server7001/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-eureka-server7001/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-eureka-server7002/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-eureka-server7002/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-gateway-gateway9527/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-gateway-gateway9527/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-eureka/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-eureka/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-service2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1-service2/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-aggregation/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-aggregation/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-payment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-payment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-transaction/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_1-transaction/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-Order/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-Order/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-inventory/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-inventory/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-order-flow/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-order-flow/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-points/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job3_2-points/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-eureka/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-eureka/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-gateway-management/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-gateway-management/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-service-product-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-job4-service-product-search/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-mq-Boker/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-mq-Boker/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-mq-consumer/src/main/java" charset="UTF-8" />
@@ -57,6 +93,8 @@
     <file url="file://$PROJECT_DIR$/cloud-providerconsul-payment8006/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-rabbitmq-1/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-rabbitmq-1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-security/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cloud-spoon/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-consumer8802/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-consumer8802/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cloud-stream-rabbitmq-consumer8803/src/main/java" charset="UTF-8" />
@@ -72,6 +110,7 @@
     <file url="file://$PROJECT_DIR$/simple-isp-mobile/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/simple-isp-unicom/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/simple-isp-unicom/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/spring-ai-demo/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/zookeeper/src/main/java" charset="UTF-8" />

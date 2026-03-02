@@ -1,0 +1,604 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>调用链可视化</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="./tailwind.js"></script>
+  <script src="./d3.v7.min.js"></script>
+</head>
+<body class="h-screen w-screen bg-gray-50 text-gray-900">
+  <div class="flex h-full">
+    <div class="w-[360px] shrink-0 h-full bg-white border-r border-gray-200 p-4 overflow-auto">
+      <h2 class="text-lg font-semibold mb-3">调用链生成</h2>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs text-gray-500">源码路径（目录或文件）</label>
+          <input id="source" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="/Users/xxx/project/src/main/java" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">聚焦类（可选，支持全限定或简单类名包含）</label>
+          <input id="clazz" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="com.example.Foo 或 Foo" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">视图层级</label>
+          <select id="level" class="mt-1 w-full rounded-md border border-gray-300 bg-gray-50 px-2 py-1.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400">
+            <option value="method">方法级</option>
+            <option value="class">类级</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">过滤模式</label>
+          <select id="filterMode" class="mt-1 w-full rounded-md border border-gray-300 bg-gray-50 px-2 py-1.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400">
+            <option value="CALLEE_IN_PROJECT">仅被调方在项目内（默认）</option>
+            <option value="BOTH_IN_PROJECT">调用方与被调方都在项目内</option>
+            <option value="NONE">不过滤项目内外</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">包含包前缀（CSV，可选）</label>
+          <input id="include" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="com.foo,org.bar" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">排除包前缀（CSV，可选）</label>
+          <input id="exclude" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="java.,javax.,org.springframework." />
+        </div>
+        <div class="flex gap-2">
+          <button class="px-3 py-2 rounded-lg bg-blue-600 text-white shadow hover:bg-blue-700" onclick="build()">生成</button>
+          <button class="px-3 py-2 rounded-lg bg-white border border-gray-300 shadow-sm hover:bg-gray-50" onclick="resetView()">重置视图</button>
+        </div>
+        <div>
+          <label class="text-xs text-gray-500">搜索（类或方法名，实时过滤）</label>
+          <input id="search" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="输入关键字..." oninput="realtimeFilter()" />
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="showFocusChains" type="checkbox" class="rounded border-gray-300" onchange="refreshFocusOverlays()" checked />
+          <label class="text-xs text-gray-600">显示聚焦链路（被引用/引用）</label>
+        </div>
+        <div class="pt-1 border-t border-gray-200"></div>
+        <div class="flex items-center gap-2">
+          <input id="showImportantOnly" type="checkbox" class="rounded border-gray-300" onchange="applyLabelVisibility()" />
+          <label class="text-xs text-gray-600">仅显示重要节点标签</label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-gray-500">度阈值</label>
+            <input id="degreeThresh" type="number" value="5" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" oninput="applyLabelVisibility()" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-500">权重阈值</label>
+            <input id="weightThresh" type="number" value="3" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" oninput="applyLabelVisibility()" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-xs text-gray-500">重要性度量</label>
+            <select id="importanceMetric" class="mt-1 w-full rounded-md border border-gray-300 bg-gray-50 px-2 py-1.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400" onchange="applyLabelVisibility()">
+              <option value="degree-total">入度+出度</option>
+              <option value="degree-in">入度</option>
+              <option value="degree-out">出度</option>
+              <option value="weight-sum">权重和</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-500">标签上限</label>
+            <input id="labelLimit" type="number" value="100" class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2 py-1 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" oninput="applyLabelVisibility()" />
+          </div>
+        </div>
+        <div class="text-xs text-gray-500 pt-1">
+          <div>• 拖拽节点可固定位置</div>
+          <div>• 点击节点高亮直接上下游</div>
+          <div>• 右侧画布支持缩放/平移</div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 relative">
+      <div id="chart" class="absolute inset-0"></div>
+      <div id="tip" class="absolute pointer-events-none bg-white text-gray-900 border border-gray-200 rounded-lg shadow-lg px-3 py-2 text-xs opacity-0 transition-opacity"></div>
+    </div>
+  </div>
+
+  <script>
+    let state = { nodes:[], links:[], level:'method' };
+    const tip = document.getElementById('tip');
+
+    function build(){
+      const source = document.getElementById('source').value.trim();
+      const clazz = document.getElementById('clazz').value.trim();
+      const level = document.getElementById('level').value;
+      const filterMode = document.getElementById('filterMode').value;
+      const include = document.getElementById('include').value.trim();
+      const exclude = document.getElementById('exclude').value.trim();
+      if(!source){ alert('请填写源码路径'); return; }
+      const params = new URLSearchParams({ source, level, filterMode });
+      if(clazz) params.append('class', clazz);
+      if(include) params.append('include', include);
+      if(exclude) params.append('exclude', exclude);
+      fetch('/api/graph/build?'+params.toString())
+        .then(r=>{
+          if(!r.ok) throw new Error('HTTP '+r.status);
+          return r.json();
+        })
+        .then(data=>{
+          if(!data || !Array.isArray(data.nodes) || !Array.isArray(data.links)){
+            console.warn('Unexpected payload', data);
+          }
+          state.level = (data && data.level) ? data.level : level;
+          state.nodes = (data && Array.isArray(data.nodes)) ? data.nodes : [];
+          state.links = (data && Array.isArray(data.links)) ? data.links : [];
+          render();
+          // 生成后若设置了聚焦类，则自动放大并聚焦对应节点
+          if(clazz){
+            setTimeout(()=>focusByKeyword(clazz, true), 0);
+          }
+        })
+        .catch(e=>alert('生成失败：'+e));
+    }
+
+    let svg, gLinks, gIncoming, gOutgoing, gNodes, simulation, zoomBehavior;
+    let currentZoomK = 1;
+    let lastFocusedIds = new Set();
+    function initSvg(){
+      d3.select('#chart').selectAll('*').remove();
+      const width = document.getElementById('chart').clientWidth || window.innerWidth-360;
+      const height = document.getElementById('chart').clientHeight || window.innerHeight;
+      svg = d3.select('#chart').append('svg').attr('width', width).attr('height', height).style('background','#ffffff');
+      // 统一箭头定义，减少样式混杂
+      const defs = svg.append('defs');
+      defs.append('marker')
+        .attr('id','arrow-incoming')
+        .attr('viewBox','0 0 10 10')
+        .attr('refX', 10)
+        .attr('refY', 5)
+        .attr('markerWidth', 6)
+        .attr('markerHeight', 6)
+        .attr('orient','auto-start-reverse')
+        .append('path')
+        .attr('d','M 0 0 L 10 5 L 0 10 z')
+        .attr('fill','#16a34a');
+      defs.append('marker')
+        .attr('id','arrow-outgoing')
+        .attr('viewBox','0 0 10 10')
+        .attr('refX', 10)
+        .attr('refY', 5)
+        .attr('markerWidth', 6)
+        .attr('markerHeight', 6)
+        .attr('orient','auto-start-reverse')
+        .append('path')
+        .attr('d','M 0 0 L 10 5 L 0 10 z')
+        .attr('fill','#ea580c');
+      const g = svg.append('g');
+      gLinks = g.append('g').attr('stroke', '#cbd5e1').attr('stroke-opacity', 0.6);
+      gNodes = g.append('g');
+      // 将覆盖层置于节点之上，避免箭头被节点覆盖
+      gIncoming = g.append('g').attr('stroke', '#10b981').attr('stroke-opacity', 0.95);
+      gOutgoing = g.append('g').attr('stroke', '#f59e0b').attr('stroke-opacity', 0.95);
+      zoomBehavior = d3.zoom().scaleExtent([0.2, 4]).on('zoom', (event)=>{
+        currentZoomK = event.transform.k;
+        g.attr('transform', event.transform);
+        applyLabelVisibility();
+      });
+      svg.call(zoomBehavior);
+      simulation = d3.forceSimulation()
+        .force('link', d3.forceLink().id(d=>d.id).distance(()=>{
+          const n = state.nodes?.length || 0; // 自适应距离，节点多时拉开
+          const base = state.level==='class'?150:110;
+          if(n>800) return base+120; if(n>400) return base+80; if(n>200) return base+40; return base;
+        }))
+        .force('charge', d3.forceManyBody().strength(-480))
+        .force('center', d3.forceCenter(width/2, height/2))
+        .alphaDecay(0.03);
+    }
+
+    function render(){
+      initSvg();
+      const nodes = Array.isArray(state.nodes) ? state.nodes.map(d=>Object.assign({}, d)) : [];
+      const links = Array.isArray(state.links) ? state.links.map(d=>Object.assign({}, d)) : [];
+
+      const link = gLinks.selectAll('line').data(links, d=>d.source+'-'+d.target).join('line')
+        .attr('stroke','#cbd5e1')
+        .attr('stroke-width', d=> (d.weight? Math.min(2, 0.8 + Math.log1p(d.weight)) : 1));
+
+      const color = d3.scaleOrdinal(d3.schemeTableau10);
+      const node = gNodes.selectAll('g').data(nodes, d=>d.id).join(enter=>{
+        const g = enter.append('g').attr('cursor','pointer');
+        g.append('circle').attr('r', state.level==='class'?12:7).attr('fill', d=>color(hash(d.name)%10)).attr('stroke','#1f2937').attr('stroke-width',0.8).attr('filter','drop-shadow(0 1px 1px rgba(0,0,0,.08))');
+        g.append('text').text(d=>getLabelText(d)).attr('x', state.level==='class'?16:10).attr('y',4).style('fill','#111827').style('font','12px ui-sans-serif').attr('class','node-label').style('pointer-events','none');
+        g.on('mouseenter',(e,d)=>showTip(e, tooltipHtml(d)))
+         .on('mouseleave', hideTip)
+         .on('click',(e,d)=>highlightNeighbors(d, nodes, links));
+        return g;
+      });
+
+      node.call(d3.drag().on('start', dragstarted).on('drag', dragged).on('end', dragended));
+
+      simulation.nodes(nodes).on('tick',()=>{
+        link.attr('x1', d=>{
+            const s = getNode(d.source), t = getNode(d.target);
+            const rS = nodeRadius(s); const rT = nodeRadius(t);
+            const o = edgeOffsets(s, t, rS, rT);
+            return o.x1;
+        })
+        .attr('y1', d=>{
+            const s = getNode(d.source), t = getNode(d.target);
+            const rS = nodeRadius(s); const rT = nodeRadius(t);
+            const o = edgeOffsets(s, t, rS, rT);
+            return o.y1;
+        })
+        .attr('x2', d=>{
+            const s = getNode(d.source), t = getNode(d.target);
+            const rS = nodeRadius(s); const rT = nodeRadius(t);
+            const o = edgeOffsets(s, t, rS, rT);
+            return o.x2;
+        })
+        .attr('y2', d=>{
+            const s = getNode(d.source), t = getNode(d.target);
+            const rS = nodeRadius(s); const rT = nodeRadius(t);
+            const o = edgeOffsets(s, t, rS, rT);
+            return o.y2;
+        });
+        node.attr('transform', d=>`translate(${d.x},${d.y})`);
+        // 每次 tick 后对标签做去重
+        applyLabelVisibility();
+      });
+      simulation.force('link').links(links);
+
+      function getNode(id){ return typeof id==='object'? id : nodes.find(n=>n.id===id); }
+
+      if(nodes.length===0){
+        const bounds = svg.node().getBoundingClientRect();
+        svg.append('text')
+          .text('无数据，请调整条件后重试')
+          .attr('x', bounds.width/2 - 80)
+          .attr('y', bounds.height/2)
+          .attr('fill', '#6b7280');
+      }
+
+      // 初次渲染后刷新聚焦链路覆盖层，并在 tick 时同步更新位置
+      refreshFocusOverlays();
+      const idMap = new Map(nodes.map(n=>[n.id,n]));
+      simulation.on('tick.overlay', ()=>{
+        if(gIncoming){
+          gIncoming.selectAll('line')
+            .attr('x1', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.x1;
+            })
+            .attr('y1', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.y1;
+            })
+            .attr('x2', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.x2;
+            })
+            .attr('y2', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.y2;
+            });
+        }
+        if(gOutgoing){
+          gOutgoing.selectAll('line')
+            .attr('x1', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.x1;
+            })
+            .attr('y1', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.y1;
+            })
+            .attr('x2', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.x2;
+            })
+            .attr('y2', d=>{
+              const sId = typeof d.source==='object'? d.source.id : d.source;
+              const tId = typeof d.target==='object'? d.target.id : d.target;
+              const s = idMap.get(sId)||{}; const t = idMap.get(tId)||{};
+              const o = edgeOffsets(s,t,nodeRadius(s),nodeRadius(t));
+              return o.y2;
+            });
+        }
+      });
+    }
+
+    function resetView(){
+      if(svg) svg.transition().duration(250).call(zoomBehavior.transform, d3.zoomIdentity);
+      d3.selectAll('circle').attr('opacity', 1);
+      // 仅重置基础边，不影响绿色/橙色覆盖层
+      gLinks.selectAll('line')
+        .attr('stroke', '#cbd5e1')
+        .attr('opacity', 0.9)
+        .attr('stroke-width', d=> (d.weight? Math.min(2, 0.8 + Math.log1p(d.weight)) : 1));
+    }
+
+    function realtimeFilter(){
+      const kw = document.getElementById('search').value.trim().toLowerCase();
+      const isMatch = n => (n.name||'').toLowerCase().includes(kw) || (n.className||'').toLowerCase().includes(kw);
+      d3.selectAll('circle')
+        .attr('opacity', n => kw? (isMatch(n)?1:0.15) : 1)
+        .attr('fill', n => kw && isMatch(n) ? '#ef4444' : null)
+        .attr('r', n => {
+          const base = state.level==='class'?12:7;
+          return kw && isMatch(n) ? base * 1.8 : base;
+        })
+        .attr('stroke-width', n => kw && isMatch(n) ? 1.6 : 0.8);
+      d3.selectAll('.node-label')
+        .style('font-weight', n => kw && isMatch(n) ? '700' : '400')
+        .style('font-size', n => kw && isMatch(n) ? '13px' : '12px');
+      gLinks.selectAll('line').attr('opacity', l => {
+        const s = typeof l.source==='object'? l.source : state.nodes.find(n=>n.id===l.source);
+        const t = typeof l.target==='object'? l.target : state.nodes.find(n=>n.id===l.target);
+        return kw ? ((isMatch(s) || isMatch(t)) ? 0.9 : 0.1) : 0.9;
+      });
+      applyLabelVisibility();
+      refreshFocusOverlays(kw);
+      if(kw){
+        focusByKeyword(kw, false);
+      }
+    }
+
+    function highlightNeighbors(node, nodes, links){
+      const neighborIds = new Set();
+      neighborIds.add(node.id);
+      links.forEach(l => {
+        const s = typeof l.source==='object'? l.source.id : l.source;
+        const t = typeof l.target==='object'? l.target.id : l.target;
+        if (s === node.id) neighborIds.add(t);
+        if (t === node.id) neighborIds.add(s);
+      });
+      d3.selectAll('circle').attr('opacity', n => neighborIds.has(n.id) ? 1 : 0.2);
+      gLinks.selectAll('line').attr('opacity', l => {
+        const s = typeof l.source==='object'? l.source.id : l.source;
+        const t = typeof l.target==='object'? l.target.id : l.target;
+        return (s === node.id || t === node.id) ? 1 : 0.1;
+      });
+      // 放大被点击节点
+      d3.selectAll('circle').attr('r', n => n.id===node.id ? ((state.level==='class'?12:7) * 1.8) : (state.level==='class'?12:7));
+      d3.selectAll('.node-label')
+        .style('font-weight', n => n.id===node.id ? '700' : '400')
+        .style('font-size', n => n.id===node.id ? '13px' : '12px');
+      applyLabelVisibility();
+      lastFocusedIds = new Set([node.id]);
+      refreshFocusOverlays((node.name||node.className||'').toLowerCase());
+    }
+
+    // 根据关键字放大并可选聚焦视图
+    function focusByKeyword(keyword, doZoom){
+      const kw = (keyword||'').toLowerCase();
+      if(!kw) return;
+      const matched = [];
+      d3.selectAll('g').each(function(d){
+        if(!d) return;
+        const name = (d.name||'').toLowerCase();
+        const cls = (d.className||'').toLowerCase();
+        if(name.includes(kw) || cls.includes(kw)){
+          matched.push(d);
+        }
+      });
+      // 放大匹配节点
+      d3.selectAll('circle').attr('r', n => {
+        const base = state.level==='class'?12:7;
+        const name = (n.name||'').toLowerCase();
+        const cls = (n.className||'').toLowerCase();
+        return (name.includes(kw) || cls.includes(kw)) ? base*1.9 : base;
+      }).attr('stroke-width', n => {
+        const name = (n.name||'').toLowerCase();
+        const cls = (n.className||'').toLowerCase();
+        return (name.includes(kw) || cls.includes(kw)) ? 1.8 : 0.8;
+      });
+      d3.selectAll('.node-label')
+        .style('font-weight', n => {
+          const name = (n.name||'').toLowerCase();
+          const cls = (n.className||'').toLowerCase();
+          return (name.includes(kw) || cls.includes(kw)) ? '800' : '400';
+        })
+        .style('font-size', n => {
+          const name = (n.name||'').toLowerCase();
+          const cls = (n.className||'').toLowerCase();
+          return (name.includes(kw) || cls.includes(kw)) ? '14px' : '12px';
+        });
+      applyLabelVisibility();
+      // 记录本次匹配作为聚焦集合
+      lastFocusedIds = new Set(matched.map(d=>d.id));
+      refreshFocusOverlays(kw);
+      refreshFocusOverlays(kw);
+      if(doZoom && matched.length){
+        // 平移缩放到匹配节点中心
+        const x = matched.reduce((s,d)=>s+(d.x||0),0)/matched.length;
+        const y = matched.reduce((s,d)=>s+(d.y||0),0)/matched.length;
+        const k = Math.min(3, Math.max(1.2, 2.0 - (matched.length*0.1)));
+        const t = d3.zoomIdentity.translate((svg.attr('width')/2 - x*k), (svg.attr('height')/2 - y*k)).scale(k);
+        svg.transition().duration(350).call(zoomBehavior.transform, t);
+      }
+    }
+
+    // 计算/重绘“聚焦链路”（入边/出边）覆盖层。
+    function refreshFocusOverlays(keyword){
+      if(!gIncoming || !gOutgoing) return;
+      const show = document.getElementById('showFocusChains')?.checked;
+      if(!show){ gIncoming.selectAll('*').remove(); gOutgoing.selectAll('*').remove(); return; }
+      const kw = (keyword!==undefined ? String(keyword) : (document.getElementById('search')?.value || '')).trim().toLowerCase();
+      const nodes = Array.isArray(state.nodes)? state.nodes : [];
+      const links = Array.isArray(state.links)? state.links : [];
+      const matchSet = new Set();
+      // 优先使用已选中节点集合，保证“点击节点”也能显示覆盖层
+      if (lastFocusedIds && lastFocusedIds.size) {
+        lastFocusedIds.forEach(id=>matchSet.add(id));
+      }
+      // 合并关键字匹配（若有）
+      if(kw){
+        nodes.forEach(n=>{
+          const name = (n.name||'').toLowerCase();
+          const cls = (n.className||'').toLowerCase();
+          if(name.includes(kw) || cls.includes(kw)) matchSet.add(n.id);
+        });
+      }
+      if (matchSet.size === 0) {
+        gIncoming.selectAll('*').remove();
+        gOutgoing.selectAll('*').remove();
+        return;
+      }
+      // 入边（谁引用它）
+      const incoming = links.filter(l=>{
+        const t = typeof l.target==='object'? l.target.id : l.target;
+        return matchSet.has(t);
+      });
+      gIncoming.selectAll('line')
+        .data(incoming, d=>`inc-${d.source}-${d.target}`)
+        .join(
+          enter=> enter.append('line')
+            .attr('stroke','#16a34a')
+            .attr('stroke-width', 2)
+            .attr('marker-end','url(#arrow-incoming)'),
+          update=> update,
+          exit=> exit.remove()
+        );
+      // 出边（它引用谁）
+      const outgoing = links.filter(l=>{
+        const s = typeof l.source==='object'? l.source.id : l.source;
+        return matchSet.has(s);
+      });
+      gOutgoing.selectAll('line')
+        .data(outgoing, d=>`out-${d.source}-${d.target}`)
+        .join(
+          enter=> enter.append('line')
+            .attr('stroke','#ea580c')
+            .attr('stroke-width', 2)
+            .attr('marker-end','url(#arrow-outgoing)'),
+          update=> update,
+          exit=> exit.remove()
+        );
+      // 立即设定一次位置，避免等待下一帧 tick
+      const idMap2 = new Map(nodes.map(n=>[n.id,n]));
+      gIncoming.selectAll('line')
+        .attr('x1', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.x1; })
+        .attr('y1', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.y1; })
+        .attr('x2', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.x2; })
+        .attr('y2', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.y2; });
+      gOutgoing.selectAll('line')
+        .attr('x1', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.x1; })
+        .attr('y1', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.y1; })
+        .attr('x2', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.x2; })
+        .attr('y2', d=>{ const s=idMap2.get(typeof d.source==='object'? d.source.id : d.source)||{}; const t=idMap2.get(typeof d.target==='object'? d.target.id : d.target)||{}; const o=edgeOffsets(s,t,nodeRadius(s),nodeRadius(t)); return o.y2; });
+    }
+
+    // 标签可见性：缩放阈值 + 栅格去重
+    function applyLabelVisibility(){
+      const labels = d3.selectAll('.node-label');
+      if(currentZoomK < 0.6){
+        labels.style('display','none');
+        return;
+      }
+      // 使用栅格减少重叠
+      const cell = 18 / currentZoomK; // 缩放越大，网格越密
+      const occupied = new Map(); // key: gx,gy -> true
+      const showImportantOnly = document.getElementById('showImportantOnly')?.checked;
+      const degThresh = Number(document.getElementById('degreeThresh')?.value || 0);
+      const wThresh = Number(document.getElementById('weightThresh')?.value || 0);
+      labels.each(function(d){
+        const text = d3.select(this);
+        const parent = this.parentNode; // <g>
+        const transform = parent && parent.__data__ ? parent.__data__ : d;
+        // 动态切换标签内容：低倍显示类名，高倍显示全签名
+        text.text(getLabelText(d));
+        // 重要节点过滤
+        if(showImportantOnly && render?.metrics){
+          const id = d.id;
+          const indeg = render.metrics.indeg.get(id)||0;
+          const outdeg = render.metrics.outdeg.get(id)||0;
+          const wsum = render.metrics.wsum.get(id)||0;
+          const isImportant = (indeg+outdeg) >= degThresh || wsum >= wThresh;
+          if(!isImportant){ text.style('display','none'); return; }
+        }
+        const x = transform.x + (state.level==='class'?16:10);
+        const y = transform.y + 4;
+        const gx = Math.floor(x / cell);
+        const gy = Math.floor(y / cell);
+        const key = gx+','+gy;
+        if(occupied.has(key)){
+          text.style('display','none');
+        }else{
+          occupied.set(key, true);
+          text.style('display','block');
+        }
+      });
+    }
+
+    // 标签内容：缩放较小时仅显示类名；放大后显示全签名/方法名
+    function getLabelText(d){
+      if(currentZoomK < 0.9){
+        return d.className || d.name;
+      }
+      return d.name;
+    }
+
+    function showTip(evt, html){
+      tip.innerHTML = html; tip.style.opacity = 1;
+      tip.style.left = (evt.pageX + 12) + 'px';
+      tip.style.top = (evt.pageY + 12) + 'px';
+    }
+    function hideTip(){ tip.style.opacity = 0; }
+
+    function dragstarted(event, d) {
+      if (!event.active) simulation.alphaTarget(0.3).restart();
+      d.fx = d.x; d.fy = d.y;
+    }
+    function dragged(event, d) { d.fx = event.x; d.fy = event.y; }
+    function dragended(event, d) { if (!event.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }
+
+    function hash(str){ let h=0; for(let i=0;i<str.length;i++){ h=((h<<5)-h)+str.charCodeAt(i); h|=0;} return Math.abs(h); }
+    function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+    function tooltipHtml(d){
+      const name = escapeHtml(d.name||'');
+      const cls = escapeHtml(d.className||'');
+      let method = name;
+      const lastDot = name.lastIndexOf('.');
+      if(lastDot>0){ method = name.substring(lastDot+1); }
+      return `<div class="font-medium text-gray-900">${method}</div><div class="text-gray-500">${cls}</div>`
+    }
+  </script>
+  <script>
+    // 计算边界偏移，使连线从圆周到圆周
+    function nodeRadius(n){
+      if(!n) return 0;
+      const base = (state.level==='class') ? 12 : 7;
+      return base;
+    }
+    function edgeOffsets(s, t, rS, rT){
+      const sx = s.x||0, sy = s.y||0, tx = t.x||0, ty = t.y||0;
+      const dx = tx - sx, dy = ty - sy;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      const x1 = sx + ux * rS;
+      const y1 = sy + uy * rS;
+      const x2 = tx - ux * rT;
+      const y2 = ty - uy * rT;
+      return { x1, y1, x2, y2 };
+    }
+  </script>
+</body>
+</html>
+
+

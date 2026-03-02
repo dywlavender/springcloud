@@ -3,6 +3,17 @@ server:
 spring:
   application:
     name: cloud-order-service
+  redis:
+    host: 192.168.64.131
+    port: 6379
+    password: 123456
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: 1ms
+        max-idle: 8
+        min-idle: 0
+    database: 0
 eureka:
   client:
     register-with-eureka: true
@@ -10,3 +21,20 @@ eureka:
     service-url:
 #      defaultZone: http://eureka7001.com:7001/eureka/,http://eureka7002.com:7002/eureka/
       defaultZone: http://127.0.0.1:7001/eureka/
+
+
+
+#spring.swagger2.enabled=true
+
+
+
+
+  #在springboot2.6.X结合swagger2.9.X会提示documentationPluginsBootstrapper空指针异常，
+  #原因是在springboot2.6.X中将SpringMVC默认路径匹配策略从AntPathMatcher更改为PathPatternParser，
+  # 导致出错，解决办法是matching-strategy切换回之前ant_path_matcher
+#spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+  
+
+
+
+

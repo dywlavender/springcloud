@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<artifactId>cloud2020</artifactId>
+		<groupId>com.atguigu.springcloud</groupId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+	<groupId>com.baidu</groupId>
+	<artifactId>cloud-job3_2-inventory</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>cloud-job3_2-inventory</name>
+	<description>cloud-job3_2-inventory</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- Spring Boot Test Starter，提供测试相关的依赖，如JUnit、Mockito等
+       -->
+		<!-- MyBatis Plus Boot Starter，简化MyBatis Plus与Spring Boot的集成 配置 -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-boot-starter</artifactId>
+			<version>3.5.3.1</version>
+		</dependency>
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>8.0.30</version>
+		</dependency>
+
+		<!-- Lombok，⼀个Java库，能⾃动插⼊编辑器和构建⼯具中，简化代码，如⾃动⽣成g
+etter/setter等 -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<!-- Spring Cloud Netflix Eureka Client，⽤于服务发现与注册，与Eureka
+       服务器交互 -->
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+			<version>3.1.0</version>
+		</dependency>
+
+		<!-- 添加Spring Cloud 的Seata starter依赖 -->
+<!--		<dependency>-->
+<!--			<groupId>com.alibaba.cloud</groupId>-->
+<!--			<artifactId>spring-cloud-starter-alibaba-seata</artifactId>-->
+<!--			<version>2021.0.1.0</version>-->
+<!--			<exclusions>-->
+<!--				<exclusion>-->
+<!--					<groupId>io.seata</groupId>-->
+<!--					<artifactId>seata-spring-boot-starter</artifactId>-->
+<!--				</exclusion>-->
+<!--				<exclusion>-->
+<!--					<groupId>io.seata</groupId>-->
+<!--					<artifactId>seata-all</artifactId>-->
+<!--				</exclusion>-->
+<!--			</exclusions>-->
+
+<!--		</dependency>-->
+<!--		&lt;!&ndash; 此依赖项使得Spring Boot应⽤能够更容易地集成Seata，提供⾃动配置和启动器 功能 &ndash;&gt;-->
+<!--		&lt;!&ndash; https://mvnrepository.com/artifact/io.seata/seata-spring-boot-starter &ndash;&gt;-->
+<!--		<dependency>-->
+<!--			<groupId>io.seata</groupId>-->
+<!--			<artifactId>seata-spring-boot-starter</artifactId>-->
+<!--			<version>1.7.0</version>-->
+<!--		</dependency>-->
+<!--		&lt;!&ndash; https://mvnrepository.com/artifact/io.seata/seata-all &ndash;&gt;-->
+		<dependency>
+			<groupId>io.seata</groupId>
+			<artifactId>seata-all</artifactId>
+			<version>1.7.0</version>
+		</dependency>
+
+
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-annotation</artifactId>
+			<version>3.5.3.1</version>
+			<scope>compile</scope>
+		</dependency>
+
+
+
+		<!-- seata 依赖 -->
+		<dependency>
+			<groupId>io.seata</groupId>
+			<artifactId>seata-spring-boot-starter</artifactId>
+			<version>1.7.0</version>
+		</dependency>
+		<dependency>
+			<groupId>com.alibaba.cloud</groupId>
+			<artifactId>spring-cloud-starter-alibaba-seata</artifactId>
+			<version>2.1.2.RELEASE</version>
+			<exclusions>
+				<exclusion>
+					<groupId>io.seata</groupId>
+					<artifactId>seata-all</artifactId>
+				</exclusion>
+				<exclusion>
+					<groupId>io.seata</groupId>
+					<artifactId>seata-spring-boot-starter</artifactId>
+				</exclusion>
+			</exclusions>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.cloud</groupId>
+			<artifactId>spring-cloud-starter-openfeign</artifactId>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

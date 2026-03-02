@@ -1,0 +1,4 @@
+{
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap1": {"poClass": "(via resultMap: BaseResultMap)", "fields": []},
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap2": {"poClass": "(via resultMap: BaseResultMap)", "fields": ["id", "name", "idNo"]}
+}

@@ -1,0 +1,97 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+###
+
+
+# curl -X POST "localhost:9200/_analyze?pretty" -H 'Content-Type: application/json' -d'
+#{
+#  "analyzer": "ik_max_word",
+#  "text": "小米手机质量很好"
+#}'
+POST localhost:9200/_analyze?pretty
+Content-Type: application/json
+
+
+{
+  "analyzer": "ik_max_word",
+  "text": "小米手机质量很好"
+}
+
+###
+
+POST localhost:8080/doc/import
+Content-Type: application/json
+
+{
+  "id": "12",
+  "title": "Elasticsearch 使用入门2",
+  "content": "本文介绍如何使用 IK 分词器与 Elasticsearchxxxxxxx",
+  "index": "doc1"
+}
+
+###
+GET localhost:8080/doc/search?keyword=分词器&index=doc1
+
+###
+
+###
+
+POST localhost:8080/doc/importFile
+Content-Type: application/json
+
+{
+  "path": "/Users/dongyangwei/IdeaProjects/springcloud/cloud-es/src/main/resources/宁波银行加保标准化接口文档v1.3.docx",
+  "index": "12",
+  "title": "宁波银行加保标准化接口文档v1.3"
+}
+
+
+###
+GET localhost:8080/doc/search?keyword=宁波银行&index=12
+
+###
+
+###
+GET localhost:8080/doc/searchTitle?title=宁波银行加保标准化接口文档v1.3&index=13
+
+###
+
+
+
+###
+
+POST localhost:8080/doc/importFile
+Content-Type: application/json
+
+{
+  "path": "/Users/dongyangwei/IdeaProjects/springcloud/cloud-es/src/main/resources/0610容易贷企业版借款流程优化v1.0.docx",
+  "index": "容易贷企业版借款流程",
+  "title": "0610容易贷企业版借款流程优化v1.0"
+}
+
+
+###
+GET localhost:8080/doc/search?keyword=借款&index=容易贷企业版借款流程
+
+###
+
+###
+GET localhost:8080/doc/searchTitle?title=宁波银行加保标准化接口文档v1.3&index=13
+
+###
+
+
+POST https://sit3.dashuf.com/tsapw/api/test/channel/whiteList/customer/add
+Content-Type: application/json
+
+{
+  "certificateNum": "340222200507013542",
+  "channelNum": "NBCB",
+  "customerName": "周大大",
+  "phoneNum": "18443650393",
+  "companyName": "周大大公司",
+  "taxId": "91110000401115781K",
+  "taxInvoiceType": "KINGDEE"
+}

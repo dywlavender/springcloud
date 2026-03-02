@@ -1,0 +1,39 @@
+{
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap1" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.User",
+    "fields" : [ "id", "name", "idNo" ]
+  },
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap2" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.User",
+    "fields" : [ "id", "name", "idNo" ]
+  },
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap3" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.User",
+    "fields" : [ "id", "name" ]
+  },
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap4" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.User",
+    "fields" : [ "id", "name", "idNo" ]
+  },
+  "com.baidu.cloudsecurity.mapper.PaymentMapper.selectByIdMap1" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.Payment",
+    "fields" : [ "paymentId", "paymentAmount", "paymentDate" ]
+  },
+  "com.baidu.cloudsecurity.mapper.PaymentMapper.selectByIdMap2" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.Payment",
+    "fields" : [ "paymentId", "paymentAmount", "paymentDate" ]
+  },
+  "com.baidu.cloudsecurity.mapper.PaymentMapper.selectByIdMap3" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.Payment",
+    "fields" : [ "paymentId", "paymentAmount" ]
+  },
+  "com.baidu.cloudsecurity.mapper.PaymentMapper.selectByIdMap4" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.Payment",
+    "fields" : [ "paymentId", "paymentAmount" ]
+  },
+  "com.baidu.cloudsecurity.mapper.UserMapper.selectByIdMap5" : {
+    "poClass" : "com.baidu.cloudsecurity.entity.User",
+    "fields" : [ "id", "name" ]
+  }
+}
+

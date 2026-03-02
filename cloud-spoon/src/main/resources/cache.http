@@ -1,0 +1,57 @@
+### 首次查询会调用loaddata方法 初始化value。后续直接查询缓存
+POST localhost:8080/cache/getData
+Content-Type: application/json
+
+{
+ "key": "CHANNEL1"
+}
+
+//[
+//  "1",
+//  "2",
+//  "1cc67ca3-a612-444c-8f16-103d4c9adcdb"
+//] 867368de-30b8-483c-8464-16587b269eaf"
+### 调用loaddata方法 初始化value
+
+POST localhost:8080/cache/refresh
+Content-Type: application/json
+
+{
+  "key": "REGION"
+}
+//"314e7a81-dd92-4219-9a6b-f64328ce4ca5"
+
+### 将value置为空，下次查询时候会调用loaddata方法 初始化value
+POST localhost:8080/cache/invalidate
+Content-Type: application/json
+
+{
+"key": "REGION"
+}
+
+//"8d40e219-56a4-4ec9-9c7c-2ca0b628fdb2"
+
+###
+POST localhost:8080/cache/isBypass
+Content-Type: application/json
+
+{
+  "key": "REGION"
+}
+
+
+###
+POST localhost:8080/cache/disableBypass
+Content-Type: application/json
+
+{
+  "key": "REGION"
+}
+
+###
+POST localhost:8080/cache/enableBypass
+Content-Type: application/json
+
+{
+  "key": "REGION"
+}

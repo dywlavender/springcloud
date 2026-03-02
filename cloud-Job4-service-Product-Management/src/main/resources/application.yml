@@ -1,0 +1,36 @@
+server:
+  port: 8001
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mybatis_plus_1?serverTimezone=GMT%2B8&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: 12345
+  application:
+    name: product-management
+  redis:
+    host: 192.168.64.140
+    port: 6381
+    password: 123456
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  config-location: classpath:/mybatis-config.xml
+logging:
+  level:
+    com.com.example.productservice.product.mapper: debug
+eureka:
+  client:
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/
+
+
+rocketmq:
+  # NameServer地址，⽤于⽣产者与消费者定位Broker
+  name-server: 192.168.64.140:9876
+  # ⽣产者配置
+  producer:
+    # ⽣产者组名，⽤于区分不同的消息⽣产者
+    group: product
+    # 异步发送失败时的重试次数
+    retry-times-when-send-async-failed: 5

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掌控习惯 App 原型</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0 40px;
+      color: #1c1c1e;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .screen {
+      background: white;
+      border-radius: 40px;
+      width: 320px;
+      height: 680px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-title {
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      color: #666;
+    }
+
+    /* 状态栏样式 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 24px 5px;
+      font-size: 14px;
+      color: #000;
+      background: transparent;
+    }
+
+    /* 导航栏样式 */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      font-weight: 600;
+    }
+
+    .nav-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* 标签栏样式 */
+    .tab-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 15px 25px;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      color: #8e8e93;
+    }
+
+    .tab-item i {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .tab-item.active {
+      color: #007AFF;
+    }
+
+    /* 内容区域 */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px 20px;
+    }
+
+    /* 习惯卡片样式 */
+    .habit-card {
+      background: #f9f9fb;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .habit-card h3 {
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    /* 按钮样式 */
+    .btn {
+      background: #007AFF;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: rgba(0, 122, 255, 0.1);
+      color: #007AFF;
+    }
+
+    /* 输入框样式 */
+    .input {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      background: #f5f5f7;
+    }
+
+    /* 列表项样式 */
+    .list-item {
+      padding: 16px 5px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 统计图表样式 */
+    .chart {
+      width: 100%;
+      height: 180px;
+      background: rgba(0, 122, 255, 0.05);
+      border-radius: 16px;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-bars {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 120px;
+      padding: 0 10px;
+      position: absolute;
+      bottom: 30px;
+      left: 10px;
+      right: 10px;
+    }
+
+    .chart-bar {
+      width: 8px;
+      background: #007AFF;
+      border-radius: 4px;
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      font-size: 10px;
+      color: #8e8e93;
+    }
+
+    /* 成就徽章 */
+    .badge {
+      width: 70px;
+      height: 70px;
+      border-radius: 35px;
+      background: #f5f5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px;
+      color: #8e8e93;
+    }
+
+    .badge i {
+      font-size: 30px;
+    }
+
+    .badge.earned {
+      background: rgba(0, 122, 255, 0.1);
+      color: #007AFF;
+    }
+
+    /* 日历视图 */
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .calendar-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14px;
+      background: #f5f5f7;
+    }
+
+    .calendar-day.completed {
+      background: rgba(52, 199, 89, 0.1);
+      color: #34c759;
+      font-weight: 600;
+    }
+
+    .calendar-day.today {
+      border: 2px solid #007AFF;
+      font-weight: 600;
+    }
+
+    /* 社区帖子 */
+    .post {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: #f0f0f0;
+      margin-right: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #8e8e93;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      color: #8e8e93;
+    }
+
+    /* 习惯详情指标 */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #8e8e93;
+    }
+
+    /* 习惯进度条 */
+    .progress-bar {
+      height: 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #007AFF;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<h1>掌控习惯 App 原型</h1>
+
+<div class="container">
+  <!-- 欢迎/引导页 -->
+  <div class="screen">
+    <div class="screen-title">欢迎页</div>
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 30px;">
+      <div style="width: 100px; height: 100px; border-radius: 26px; background: #007AFF; display: flex; justify-content: center; align-items: center; margin-bottom: 25px;">
+        <i class="fas fa-seedling" style="font-size: 50px; color: white;"></i>
+      </div>
+      <h2 style="font-size: 28px; margin-bottom: 15px; font-weight: 700;">掌控习惯</h2>
+      <p style="text-align: center; color: #666; margin-bottom: 40px; font-size: 17px; line-height: 1.5;">
+        基于《掌控习惯》的科学方法<br>帮助你轻松培养好习惯
+      </p>
+      <div class="btn">开始使用</div>
+      <p style="margin-top: 15px; color: #8e8e93; font-size: 14px;">已有账号？ <span style="color: #007AFF;">登录</span></p>
+    </div>
+  </div>
+
+  <!-- 主页/今日习惯 -->
+  <div class="screen">
+    <div class="screen-title">主页</div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <div>
+        <span><i class="fas fa-signal"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-wifi"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-battery-full"></i></span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="nav-title">今日习惯</div>
+      <i class="fas fa-plus" style="font-size: 20px; color: #007AFF;"></i>
+    </div>
+
+    <div class="content">
+      <div style="background: rgba(0, 122, 255, 0.05); border-radius: 16px; padding: 15px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <p style="font-size: 14px; color: #8e8e93;">本周进度</p>
+            <h3 style="font-size: 22px; margin-top: 5px;">75%</h3>
+          </div>
+          <div style="width: 60px; height: 60px; border-radius: 30px; border: 3px solid #007AFF; display: flex; justify-content: center; align-items: center; position: relative;">
+            <div style="position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 3px solid #f0f0f0; border-left-color: #007AFF; transform: rotate(45deg);"></div>
+            <span style="font-weight: 600;">5/7</span>
+          </div>
+        </div>
+        <div class="progress-bar" style="margin-top: 15px;">
+          <div class="progress-fill" style="width: 75%;"></div>
+        </div>
+      </div>
+
+      <p style="font-weight: 600; margin-bottom: 10px;">今日待完成</p>
+
+      <div class="habit-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>晨间阅读</h3>
+            <p style="color: #8e8e93; font-size: 14px;">
+              <i class="far fa-clock" style="margin-right: 5px;"></i>06:30 · 每天
+            </p>
+          </div>
+          <div style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #007AFF;"></div>
+        </div>
+      </div>
+
+      <div class="habit-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>冥想</h3>
+            <p style="color: #8e8e93; font-size: 14px;">
+              <i class="far fa-clock" style="margin-right: 5px;"></i>07:00 · 每天
+            </p>
+          </div>
+          <div style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #007AFF; background: #007AFF; display: flex; justify-content: center; align-items: center;">
+            <i class="fas fa-check" style="color: white; font-size: 12px;"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="habit-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>喝水 2000ml</h3>
+            <p style="color: #8e8e93; font-size: 14px;">
+              <i class="far fa-clock" style="margin-right: 5px;"></i>全天 · 每天
+            </p>
+          </div>
+          <div style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #007AFF;"></div>
+        </div>
+      </div>
+
+      <p style="font-weight: 600; margin: 20px 0 10px;">已完成</p>
+
+      <div class="habit-card" style="opacity: 0.7;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>锻炼 30 分钟</h3>
+            <p style="color: #8e8e93; font-size: 14px;">
+              <i class="far fa-clock" style="margin-right: 5px;"></i>19:00 · 每天
+            </p>
+          </div>
+          <div style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #007AFF; background: #007AFF; display: flex; justify-content: center; align-items: center;">
+            <i class="fas fa-check" style="color: white; font-size: 12px;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item active">
+        <i class="fas fa-home"></i>
+        <span>今日</span>
+      </div>
+      <div class="tab-item">
+        <i class="fas fa-calendar-alt"></i>
+        <span>日历</span>
+      </div>
+      <div class="tab-item">
+        <i class="fas fa-chart-line"></i>
+        <span>数据</span>
+      </div>
+      <div class="tab-item">
+        <i class="fas fa-users"></i>
+        <span>社区</span>
+      </div>
+      <div class="tab-item">
+        <i class="fas fa-user"></i>
+        <span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加习惯页面 -->
+  <div class="screen">
+    <div class="screen-title">添加习惯</div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <div>
+        <span><i class="fas fa-signal"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-wifi"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-battery-full"></i></span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <i class="fas fa-times" style="font-size: 16px;"></i>
+      <span class="nav-title">创建新习惯</span>
+      <span style="color: #007AFF;">保存</span>
+    </div>
+
+    <div class="content">
+      <div style="display: flex; justify-content: center; margin: 20px 0;">
+        <div style="width: 60px; height: 60px; border-radius: 20px; background: #007AFF; display: flex; justify-content: center; align-items: center;">
+          <i class="fas fa-book" style="color: white; font-size: 30px;"></i>
+        </div>
+      </div>
+
+      <input type="text" class="input" placeholder="习惯名称" value="阅读">
+
+      <p style="font-weight: 600; margin: 20px 0 10px;">习惯设置</p>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-calendar-alt" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>重复</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <span style="color: #8e8e93;">每天</span>
+          <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px; margin-left: 10px;"></i>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="far fa-clock" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>提醒时间</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <span style="color: #8e8e93;">20:30</span>
+          <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px; margin-left: 10px;"></i>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-tag" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>图标</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <i class="fas fa-book" style="color: #007AFF;"></i>
+          <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px; margin-left: 10px;"></i>
+        </div>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-medal" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>目标</span>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <span style="color: #8e8e93;">30分钟</span>
+          <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px; margin-left: 10px;"></i>
+        </div>
+      </div>
+
+      <p style="font-weight: 600; margin: 20px 0 10px;">四法则设置</p>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-bell" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>明显法则 (提示)</span>
+        </div>
+        <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px;"></i>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-heart" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>吸引法则 (动机)</span>
+        </div>
+        <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px;"></i>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-tasks" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>简单法则 (步骤)</span>
+        </div>
+        <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px;"></i>
+      </div>
+
+      <div class="list-item">
+        <div>
+          <i class="fas fa-gift" style="color: #8e8e93; margin-right: 10px;"></i>
+          <span>满足法则 (奖励)</span>
+        </div>
+        <i class="fas fa-chevron-right" style="color: #8e8e93; font-size: 12px;"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- 习惯详情页 -->
+  <div class="screen">
+    <div class="screen-title">习惯详情</div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <div>
+        <span><i class="fas fa-signal"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-wifi"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-battery-full"></i></span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <i class="fas fa-arrow-left" style="font-size: 16px;"></i>
+      <span class="nav-title">晨间阅读</span>
+      <i class="fas fa-ellipsis-h" style="font-size: 16px;"></i>
+    </div>
+
+    <div class="content">
+      <div style="display: flex; justify-content: center; margin: 10px 0 20px;">
+        <div style="width: 70px; height: 70px; border-radius: 24px; background: #007AFF; display: flex; justify-content: center; align-items: center;">
+          <i class="fas fa-book" style="color: white; font-size: 36px;"></i>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-value">16</div>
+          <div class="stat-label">当前连续</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">42</div>
+          <div class="stat-label">最长连续</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">89%</div>
+          <div class="stat-label">完成率</div>
+        </div>
+      </div>
+
+      <p style="font-weight: 600; margin: 25px 0 15px;">本月记录</p>
+
+      <div class="calendar">
+        <div class="calendar-day">1</div>
+        <div class="calendar-day completed">2</div>
+        <div class="calendar-day completed">3</div>
+        <div class="calendar-day">4</div>
+        <div class="calendar-day completed">5</div>
+        <div class="calendar-day completed">6</div>
+        <div class="calendar-day completed">7</div>
+        <div class="calendar-day completed">8</div>
+        <div class="calendar-day completed">9</div>
+        <div class="calendar-day completed">10</div>
+        <div class="calendar-day completed">11</div>
+        <div class="calendar-day completed">12</div>
+        <div class="calendar-day completed">13</div>
+        <div class="calendar-day completed">14</div>
+        <div class="calendar-day completed">15</div>
+        <div class="calendar-day completed">16</div>
+        <div class="calendar-day completed">17</div>
+        <div class="calendar-day completed">18</div>
+        <div class="calendar-day completed">19</div>
+        <div class="calendar-day today">20</div>
+        <div class="calendar-day">21</div>
+        <div class="calendar-day">22</div>
+        <div class="calendar-day">23</div>
+        <div class="calendar-day">24</div>
+        <div class="calendar-day">25</div>
+        <div class="calendar-day">26</div>
+        <div class="calendar-day">27</div>
+        <div class="calendar-day">28</div>
+      </div>
+
+      <p style="font-weight: 600; margin: 25px 0 15px;">执行四法则</p>
+
+      <div class="habit-card">
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+          <i class="fas fa-bell" style="color: #007AFF; margin-right: 10px;"></i>
+          <h3 style="font-size: 16px;">明显法则 (提示)</h3>
+        </div>
+        <p style="color: #666; font-size: 14px;">在床头放一本书，设置06:30闹钟提醒</p>
+      </div>
+
+      <div class="habit-card">
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+          <i class="fas fa-heart" style="color: #007AFF; margin-right: 10px;"></i>
+          <h3 style="font-size: 16px;">吸引法则 (动机)</h3>
+        </div>
+        <p style="color: #666; font-size: 14px;">想象读完这本书后能获得的知识和见解</p>
+      </div>
+
+      <div class="habit-card">
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+          <i class="fas fa-tasks" style="color: #007AFF; margin-right: 10px;"></i>
+          <h3 style="font-size: 16px;">简单法则 (步骤)</h3>
+        </div>
+        <p style="color: #666; font-size: 14px;">每天只需阅读5页，慢慢增加到目标30分钟</p>
+      </div>
+
+      <div class="habit-card">
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+          <i class="fas fa-gift" style="color: #007AFF; margin-right: 10px;"></i>
+          <h3 style="font-size: 16px;">满足法则 (奖励)</h3>
+        </div>
+        <p style="color: #666; font-size: 14px;">阅读后允许自己享用一杯喜欢的咖啡</p>
+      </div>
+
+      <div style="margin: 25px 0;">
+        <div class="btn">今日已完成</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计页面 -->
+  <div class="screen">
+    <div class="screen-title">统计页面</div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <div>
+        <span><i class="fas fa-signal"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-wifi"></i></span>
+        <span style="margin-left: 5px;"><i class="fas fa-battery-full"></i></span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <span class="nav-title">数据统计</span>
+      <i class="fas fa-sliders-h" style="font-size: 16px; color: #007AFF;"></i>
+    </div>
+
+    <div class="content">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+        <span style="font-weight: 600;">总览</span>
+        <div style="display: flex; align-items: center; background: #f5f5f7; padding: 6px 12px; border-radius: 15px; font-size: 14px;">
+          <span>本月</span>
+          <i class="fas fa-chevron-down" style="font-size: 12px; margin-left: 5px;"></i>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-value">84%</div>
+          <div class="stat-label">总完成率</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">16</div>
+          <div class="stat-label">当前连续</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">42</div>
+          <div class="stat-label">最长连续</div>
+        </div>
+      </div>
+
+      <div class="chart">
+        <div style="padding: 15px 15px 0;">
+          <span style="font-weight: 600; font-size: 14px;">习惯完成趋势</span>
+        </div>
+        <div class="chart-bars">
+          <div class="chart-bar" style="height: 40%;"></div>
+          <div class="chart-bar" style="height: 60%;"></div>
+          <div class="chart-bar" style="height: 70%;"></div>
+          <div class="chart-bar" style="height: 50%;"></div>
+          <div class="chart-bar" style="height: 90%;"></div>
+          <div class="chart-bar" style="height: 80%;"></div>
+          <div class="chart-bar" style="height: 85%;"></div>
+          <div class="chart-bar" style="height: 75%;"></div>
+          <div class="chart-bar" style="height: 95%;"></div>
+          <div class="chart-bar" style="height: 85%;"></div>
+          <div class="chart-bar" style="height: 70%;"></div>
+          <div class="chart-bar" style="height: 80%;"></div>
+        </div>
+        <div class="chart-labels">
+          <span>1月</span>
+          <span>2月</span>
+          <span>3月</span>
+          <span>4月</span>
+          <span>5月</span>
+          <span>6月</span>
+          <span>7月</span>
+          <span>8月</span>
+          <span>9月</span>
+          <span>10月</span>
+          <span>11月</span>
+          <span>12月</span>
+        </div>
+      </div>
+
+      <p style="font-weight: 600; margin: 20px 0 15px;">习惯排行</p>
+
+      <div class="habit-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="display: flex; align-items: center;">
+            <div style="width: 36px; height: 36px; border-radius: 12px; background: #007AFF; display: flex; justify-content: center; align-items: center; margin-right: 12px;">
+              <i class="fas fa-book" style="color: white; font-size: 18px;"></i>
+            </div>
+            <div>
+              <h3>晨间阅读</h3>
+              <div class="progress-bar" style="width: 120px; margin-top: 5px;">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>POST JSON 请求</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    textarea, input[type="text"] { width: 100%; margin-bottom: 10px; }
+    textarea { height: 150px; }
+    pre { background: #f6f6f6; padding: 10px; border: 1px solid #ccc; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<h2>发送 JSON 格式 POST 请求</h2>
+
+<label>请求地址：</label>
+<input type="text" id="url" value="https://sit3.dashuf.com/tsapw/api/test/channel/whiteList/customer/add" />
+
+<label>请求体（JSON）：</label>
+<textarea id="jsonInput">{
+  "certificateNum": "21018119881020445111",
+  "channelNum": "NBCB",
+  "customerName": "张三1",
+  "phoneNum": "13300001121",
+  "companyName": "张三有限责任公司1",
+  "taxId": "911100005799210010",
+  "taxInvoiceType": "KINGDEE"
+}</textarea>
+
+<button onclick="sendJson()">发送 POST</button>
+
+<h3>响应结果：</h3>
+<pre id="result">（结果将显示在这里）</pre>
+
+<script>
+  async function sendJson() {
+    const url = document.getElementById('url').value;
+    const jsonBody = document.getElementById('jsonInput').value;
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: jsonBody
+      });
+
+      const result = await response.text(); // 或者 .json() 如果确定是 JSON 返回
+      document.getElementById('result').textContent = result;
+    } catch (err) {
+      document.getElementById('result').textContent = '请求失败：' + err;
+    }
+  }
+</script>
+</body>
+</html>

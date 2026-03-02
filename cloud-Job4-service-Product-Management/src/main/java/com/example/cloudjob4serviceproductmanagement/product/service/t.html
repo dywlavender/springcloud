@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>520·星河告白</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap');
+    :root {
+      --rose: #ff4b77;
+      --pink: #ff8fab;
+    }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--rose), var(--pink));
+      font-family: 'ZCOOL QingKe HuangYou', cursive;
+    }
+
+    /* 银河轮播 */
+    .galaxy-carousel {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      perspective: 1000px;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform-style: preserve-3d;
+      animation: galaxy 18s infinite;
+    }
+    .slide:nth-child(2) { animation-delay: 6s; }
+    .slide:nth-child(3) { animation-delay: 12s; }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: polygon(0 15%, 100% 0, 100% 85%, 0% 100%);
+    }
+
+    /* 星光动画 */
+    @keyframes galaxy {
+      0%, 33.33% { opacity: 1; transform: translateZ(0); }
+      38%, 95% { opacity: 0; transform: translateZ(-500px); }
+      100% { opacity: 0; }
+    }
+
+    /* 情诗浮层 */
+    .love-letter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,75,119,0.8);
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+    }
+    .love-letter h2 {
+      font-size: 3em;
+      margin: 0;
+      letter-spacing: 0.3em;
+    }
+    .love-letter p {
+      font-size: 1.5em;
+      line-height: 2em;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="galaxy-carousel">
+  <div class="slide">
+    <img src="https://mdn.alipayobjects.com/cto_doraemon/afts/img/zWrDRIp0sikAAAAAAAAAAAAAehe3AABr/original" alt="Rose">
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1529257414772-1960b7bea4eb" alt="Heart">
+  </div>
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1530538987395-032d1800e137" alt="Stars">
+  </div>
+</div>
+
+<div class="love-letter">
+  <h2>♡ 星 河 誓 约 ♡</h2>
+  <p>我偷藏了银河的碎钻<br>
+    在你眼波里筑造宫殿<br>
+    心跳在520赫兹共振<br>
+    每一帧都是永恒画面</p>
+</div>
+</body>
+</html>

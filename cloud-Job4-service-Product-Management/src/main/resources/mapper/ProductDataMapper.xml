@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.cloudjob1service2.product.mapper.ProductDataMapper">
+    <select id="selectByConditions" parameterType="java.util.Map" resultType="java.util.LinkedHashMap">
+        SELECT d.* , ct.currency_type_name , fm.fundraising_method_name ,
+        isc.investor_scope_name , om.operation_mode_name , pd.product_duration_name ,
+        pt.product_type_name , rl.risk_level_name FROM
+            product_data d,
+            currency_type ct,
+            fundraising_method fm,
+            investor_scope isc,
+            operation_mode om,
+            product_duration pd,
+            product_type pt,
+            risk_level rl
+        WHERE
+        d.product_type_id = pt.product_type_id
+        and d.product_duration_id = pd.product_duration_id
+        and d.risk_level_id = rl.risk_level_id
+        and d.currency_type_id = ct.currency_type_id
+        and d.operation_mode_id = om.operation_mode_id
+        and d.fundraising_method_id = fm.fundraising_method_id
+        and d.investor_scope_id = isc.investor_scope_id
+        <if test="params.productId != 0">
+            and (d.id = #{params.productId})
+        </if>
+
+
+        <if test="params.productTypeId != 0">
+            and d.product_type_id = #{params.productTypeId}
+        </if>
+
+        <if test="params.productDurationId != 0">
+            and d.product_duration_id = #{params.productDurationId}
+        </if>
+
+        <if test="params.riskLevelId != 0">
+            and d.risk_level_id = #{params.riskLevelId}
+        </if>
+
+        <if test="params.currencyTypeId != 0">
+            and d.currency_type_id = #{params.currencyTypeId}
+        </if>
+
+    </select>
+</mapper>

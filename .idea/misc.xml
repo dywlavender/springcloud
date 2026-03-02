@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <file type="web" url="file://$PROJECT_DIR$/idea-plugin-variable-tracker" />
+  </component>
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
@@ -17,8 +20,31 @@
         <option value="$PROJECT_DIR$/simple-isp-unicom/pom.xml" />
         <option value="$PROJECT_DIR$/simple-company/pom.xml" />
         <option value="$PROJECT_DIR$/cloud-consumer-order80/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job1/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job1-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job1-eureka/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-Job1-Service/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job1-service2/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-Job1-service-Product-Management/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_1-transction/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_1-transaction/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_1-payment/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_1-aggregation/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_2-points/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_2-Order/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_2-inventory/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job3_2-order-flow/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job4-eureka/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job4-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-Job4-service-Product-Management/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job4-service-product-search/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-job4-gateway-management/pom.xml" />
+        <option value="$PROJECT_DIR$/spring-ai-demo/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-es/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-security/pom.xml" />
+        <option value="$PROJECT_DIR$/cloud-spoon/pom.xml" />
       </list>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_17" default="true" project-jdk-name="17" project-jdk-type="JavaSDK" />
 </project>

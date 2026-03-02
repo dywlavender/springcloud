@@ -1,0 +1,35 @@
+# 服务器配置
+server:
+  # 应⽤程序服务端⼝
+  port: 8003
+# Spring配置
+spring:
+  # 数据源配置
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    # JDBC驱动类名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接URL，包括数据库地址、名称及连接参数
+    url: jdbc:mysql://localhost:3306/payment?serverTimezone=GMT%2B8&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: 12345
+# 应⽤配置
+  application:
+# 应⽤名称，⽤于服务发现与监控
+    name: payment-service
+  # MyBatis配置
+mybatis:
+    # Mapper⽂件位置
+    mapper-locations: classpath:/mapper/*.xml
+    # MyBatis配置⽂件位置
+    config-location: classpath:/mybatis-config.xml
+  # ⽇志级别配置
+logging:
+  level:
+   # 设置特定包的⽇志级别为debug，便于调试
+    com.baidu.cloudjob3_1transaction.mapper: debug
+
+
+
+
+

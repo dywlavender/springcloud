@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper 
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.baidu.cloudsecurity.mapper.PaymentMapper">
+<resultMap  id="BaseResultMap" type="com.baidu.cloudsecurity.entity.Payment">
+
+    <result column="PAYMENT_ID" jdbcType="VARCHAR" property="paymentId" />
+    <result column="PAYMENT_AMOUNT" jdbcType="VARCHAR" property="paymentAmount" />
+    <result column="PAYMENT_DATE" jdbcType="VARCHAR" property="paymentDate" />
+
+</resultMap>
+
+<sql id="Base_Column_List">
+    PAYMENT_ID,PAYMENT_AMOUNT,PAYMENT_DATE
+</sql>
+
+<select id="selectByIdMap1" resultMap="BaseResultMap">
+select <include refid="Base_Column_List"/> from payment
+</select>
+
+<select id="selectByIdMap2" resultMap="BaseResultMap">
+select t.PAYMENT_ID,t.PAYMENT_AMOUNT,t.PAYMENT_DATE from payment t
+</select>
+
+<select id="selectByIdMap3" resultMap="BaseResultMap">
+select PAYMENT_ID,PAYMENT_AMOUNT from payment
+</select>
+
+<select id="selectByIdMap4" resultType="com.baidu.cloudsecurity.entity.Payment">
+select PAYMENT_ID,payment_amount from payment
+</select>
+
+<select id="selectByIdMap5" resultMap="BaseResultMap">
+select PAYMENT_ID,payment_amount from payment
+</select>
+
+
+
+<select id="selectByIdMap6" resultMap="BaseResultMap">
+select PAYMENT_ID,payment_amount from payment
+</select>
+
+</mapper>

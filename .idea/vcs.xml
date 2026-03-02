@@ -2,8 +2,12 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-Job1-Service" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/cloud-camunda" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/cloud-camunda2" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-job1-eureka" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-job1-gateway" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/cloud-job1-service2" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/cloud-mq-Boker" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/cloud-mq-consumer" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/cloud-mq-product" vcs="Git" />

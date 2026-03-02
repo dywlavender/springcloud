@@ -8,59 +8,111 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="cloud-camunda2" />
-        <module name="cloud-eureka-server7001" />
-        <module name="cloud-eureka-server7002" />
+        <module name="cloud-job3_1-aggregation" />
+        <module name="cloud-Job1-Service" />
         <module name="cloud-mq-Boker" />
+        <module name="cloud-Job1-service-Product-Management" />
         <module name="cloud-consumer-feign-hystrix-order80" />
-        <module name="cloud-stream-rabbitmq-provider8801" />
         <module name="cloud-config-create3344" />
         <module name="cloud-stream-rabbitmq-consumer8802" />
         <module name="cloud-consumerzk-order80" />
-        <module name="cloud-consumerconsul-order80" />
         <module name="cloud-stream-rabbitmq-consumer8803" />
         <module name="simple-isp-mobile" />
+        <module name="cloud-job1-service2" />
+        <module name="productService" />
+        <module name="cloud-job3_2-order-flow" />
+        <module name="cloud-provider-hystrix-payment8001" />
+        <module name="cloud-config-client-3366" />
+        <module name="cloud-job3_1-transaction" />
+        <module name="cloud-job1-gateway" />
+        <module name="cloud-config-client3355" />
+        <module name="cloud-rabbitmq-1" />
+        <module name="zookeeper" />
+        <module name="cloud-api-commons" />
+        <module name="cloud-job4-gateway-management" />
+        <module name="cloud-alibaba-config-nacos-client3377" />
+        <module name="cloud-gateway-job1" />
+        <module name="simple-company" />
+        <module name="cloud-alibaba-consumer-nacos-order83" />
+        <module name="cloud-job3_1-payment" />
+        <module name="cloud-Job4-service-Product-Management" />
+        <module name="cloud-gateway-gateway9527" />
+        <module name="cloud-security" />
+        <module name="cloud-spoon" />
+        <module name="cloud-job4-eureka" />
+        <module name="cloud-eureka-server7001" />
+        <module name="cloud-eureka-server7002" />
+        <module name="cloud-stream-rabbitmq-provider8801" />
+        <module name="cloud-job3_2-inventory" />
+        <module name="cloud-consumerconsul-order80" />
         <module name="cloud-alibaba-provider-payment9002" />
         <module name="simple-isp-unicom" />
         <module name="cloud-alibaba-provider-payment9001" />
-        <module name="cloud-provider-hystrix-payment8001" />
-        <module name="cloud-config-client-3366" />
+        <module name="cloud-job1" />
         <module name="cloud-consumer-feign-order80" />
+        <module name="cloud-job3_2-Order" />
         <module name="cloud-providerconsul-payment8006" />
         <module name="cloud-camunda" />
         <module name="cloud-provider-payment8002" />
-        <module name="cloud-config-client3355" />
-        <module name="cloud-rabbitmq-1" />
         <module name="cloud-provider-payment8004" />
-        <module name="zookeeper" />
+        <module name="cloud-job3_2-points" />
         <module name="cloud-mq-product" />
-        <module name="cloud-api-commons" />
-        <module name="cloud-alibaba-config-nacos-client3377" />
         <module name="cloud-provider-payment8001" />
         <module name="simple-api" />
-        <module name="simple-company" />
         <module name="cloud-consumer-hystrix-dashboard9001" />
-        <module name="cloud-alibaba-consumer-nacos-order83" />
+        <module name="cloud-job4-service-product-search" />
         <module name="firstSpringBoot" />
-        <module name="cloud-gateway-gateway9527" />
+        <module name="cloud-job4-gateway" />
         <module name="external-task-java" />
+        <module name="cloud-es" />
         <module name="cloud-mq-consumer" />
         <module name="cloud-consumer-order80" />
       </profile>
+      <profile name="Annotation profile for spring-ai-demo" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/unknown/lombok-unknown.jar" />
+        </processorPath>
+        <module name="spring-ai-demo" />
+      </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="cloud-job1-eureka" target="17" />
+      <module name="idea-plugin-variable-tracker" target="17" />
+      <module name="idea-plugin-variable-tracker.main" target="17" />
+      <module name="idea-plugin-variable-tracker.test" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="cloud-Job1-service-Product-Management" options="" />
       <module name="cloud-camunda" options="" />
       <module name="cloud-camunda2" options="" />
+      <module name="cloud-es" options="-parameters" />
+      <module name="cloud-job1" options="" />
+      <module name="cloud-job1-eureka" options="-parameters" />
+      <module name="cloud-job1-gateway" options="" />
+      <module name="cloud-job3_1-aggregation" options="" />
+      <module name="cloud-job3_1-payment" options="" />
+      <module name="cloud-job3_1-transaction" options="" />
+      <module name="cloud-job3_2-Order" options="" />
+      <module name="cloud-job3_2-inventory" options="" />
+      <module name="cloud-job3_2-order-flow" options="" />
+      <module name="cloud-job3_2-points" options="" />
       <module name="cloud-mq-Boker" options="" />
       <module name="cloud-mq-consumer" options="" />
       <module name="cloud-mq-product" options="" />
+      <module name="cloud-security" options="-parameters" />
+      <module name="cloud-spoon" options="-parameters" />
       <module name="external-task-java" options="-parameters" />
       <module name="firstSpringBoot" options="-parameters" />
       <module name="simple-api" options="-parameters" />
       <module name="simple-company" options="-parameters" />
       <module name="simple-isp-mobile" options="-parameters" />
       <module name="simple-isp-unicom" options="-parameters" />
+      <module name="spring-ai-demo" options="-parameters" />
     </option>
   </component>
 </project>

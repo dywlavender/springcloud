@@ -5,9 +5,12 @@ import cn.hutool.http.server.HttpServerRequest;
 import com.atguigu.springcloud.entities.CommonResult;
 import com.atguigu.springcloud.entities.Payment;
 import com.atguigu.springcloud.lb.LoadBalancer;
+import io.lettuce.core.RedisClient;
 import lombok.extern.slf4j.Slf4j;
+import org.redisson.api.RedissonClient;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,12 +20,17 @@ import org.springframework.web.context.request.async.DeferredResult;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URI;
 import java.util.Date;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
+import java.util.zip.ZipInputStream;
 
 /**
  * @author dyw
@@ -38,6 +46,15 @@ public class OrderController {
     private LoadBalancer loadBalancer;
     @Resource
     public DiscoveryClient discoveryClient;
+
+
+    @Resource
+    public RedisTemplate redisTemplate;
+
+    @Resource
+    public RedissonClient redissonClient;
+
+
     @PostMapping("/consumer/payment/create")
     public CommonResult<Payment> create(com.atguigu.springcloud.entities.Payment payment){
 
@@ -103,5 +120,27 @@ public class OrderController {
     }
 
 
+    @GetMapping(value = "/test/redis/{value}")
+    public String getValue(@PathVariable("value") String value){
+        redisTemplate.opsForValue().set("111",value,60);
+        ZipInputStream zipInputStream = new ZipInputStream(new InputStream() {
+            @Override
+            public int read() throws IOException {
+                return 0;
+            }
+        });
+        return value;
+    }
 
+
+    public static void main(String[] args) {
+//        BigDecimal bigDecimal = new BigDecimal(10).divide(new BigDecimal(3)).setScale(2, RoundingMode.HALF_UP);
+//        System.out.println(bigDecimal.toPlainString());
+//
+//        BigDecimal divide = new BigDecimal(10).divide(new BigDecimal(3), 2, RoundingMode.HALF_UP);
+//        System.out.println(divide.toPlainString());
+        BigDecimal bigDecimal1 = new BigDecimal("0");
+        int i = BigDecimal.ZERO.compareTo(bigDecimal1);
+        System.out.println(i);
+    }
 }

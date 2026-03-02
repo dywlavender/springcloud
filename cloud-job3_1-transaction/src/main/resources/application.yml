@@ -1,0 +1,58 @@
+# 服务器配置
+server:
+  # 应⽤程序服务端⼝
+  port: 8002
+# Spring配置
+spring:
+  # 数据源配置
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    # JDBC驱动类名
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接URL，包括数据库地址、名称及连接参数
+    url: jdbc:mysql://localhost:3306/transaction?serverTimezone=GMT%2B8&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: 12345
+# 应⽤配置
+  application:
+# 应⽤名称，⽤于服务发现与监控
+    name: transaction-service
+  # MyBatis配置
+mybatis:
+    # Mapper⽂件位置
+    mapper-locations: classpath:/mapper/*.xml
+    # MyBatis配置⽂件位置
+    config-location: classpath:/mybatis-config.xml
+  # ⽇志级别配置
+logging:
+  level:
+   # 设置特定包的⽇志级别为debug，便于调试
+    com.baidu.cloudjob3_1transaction.mapper: debug
+# Eureka客户端配置
+eureka:
+  client:
+    # Eureka服务注册中⼼地址
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/
+seata:
+  enabled: true
+    # 事务组ID，⽤于标识⼀个业务服务群组下的所有事务。同⼀服务群组内的微服务使⽤相同的事务 组ID参与分布式事务
+  tx-service-group: my_test_tx_group
+    # 是否开启⾃动数据源代理，默认为false。设为true时，Seata会⾃动为数据源添加代理，以
+  #拦截SQL操作并参与到全局事务中
+  enable-auto-data-source-proxy: true
+  # Seata服务配置
+  service:
+  # 事务组映射配置，将事务组名映射到具体的RM（Resource Manager）服务组上
+    vgroup-mapping:
+      my_test_tx_group: default # 将my_test_tx_group事务组映射到default RM服 务组
+    # TM（Transaction Manager）服务列表，指定各个RM服务组对应的地址
+    grouplist:
+      default: 192.168.64.134:9091 # default服务组的TM服务地址为192.168.31.230的9091端⼝
+    # 是否开启降级策略，默认为false。在Seata服务不可⽤时，允许业务正常执⾏但不保证事务 ⼀致性
+    enable-degrade: false
+    # 是否禁⽤全局事务，默认为false。设为true时，即使开启了Seata，也不会创建全局事 务，所有操作将以本地事务执⾏
+    disable-global-transaction: false
+
+
+
